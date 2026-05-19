@@ -20,7 +20,7 @@ export default function ProConSplit({ heading, pros, cons, verdict }: Props) {
         </div>
       </div>
       {verdict && (
-        <div style={{ padding: '1rem 1.5rem', background: 'var(--glt)', borderTop: '0.125rem solid var(--gold)', fontSize: '0.9rem', color: 'var(--navy)', borderRadius: '0 0 var(--r-lg) var(--r-lg)' }}>
+        <div style={{ padding: '1rem 1.5rem', background: 'var(--glt)', borderTop: '0.125rem solid var(--gold)', fontSize: '1rem', color: 'var(--navy)', borderRadius: '0 0 var(--r-lg) var(--r-lg)' }}>
           <strong>Verdict:</strong> {verdict}
         </div>
       )}
