@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import '@/styles/globals.css'
-import '@/styles/components.css'
+<link rel="stylesheet" href="/components.css" />
 
 export const metadata: Metadata = {
   title: '8hr Sleep — Science-backed sleep for AuDHD adults',
