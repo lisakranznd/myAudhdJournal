@@ -95,15 +95,14 @@
 @media (max-width:560px) { .post-related-grid{grid-template-columns:1fr;} }
 
 /* Clinical references */
+/* Clinical references */
 .post-clinical-references { margin-top:3rem;padding-top:2rem;border-top:0.125rem solid var(--gy-br); }
 .clinical-ref-list { list-style:none;padding:0;margin:0; }
-.clinical-ref-item { display:flex;gap:0.75rem;align-items:flex-start;padding:0.75rem 0;border-bottom:0.0625rem solid var(--gy-br); }
+.clinical-ref-item { display:flex;flex-direction:column;gap:0.4rem;padding:0.9rem 0;border-bottom:0.0625rem solid var(--gy-br); }
 .clinical-ref-item:last-child { border-bottom:none; }
-.clinical-ref-badge { background:linear-gradient(135deg,var(--gold),var(--gdk));color:var(--navy);font-size:0.75rem;font-weight:900;padding:0.15rem 0.55rem;border-radius:var(--r-sm);flex-shrink:0;margin-top:0.1rem; }
-.clinical-ref-content { flex:1; }
-.clinical-ref-link { font-size:0.9rem;color:var(--mid);text-decoration:underline;line-height:1.5;display:block;margin-bottom:0.25rem; }
+.clinical-ref-link { font-size:0.9rem;color:var(--mid);text-decoration:underline;line-height:1.5;display:block; }
 .clinical-ref-link:hover { color:var(--dark); }
-.clinical-ref-summary { font-size:0.82rem;color:var(--gy-md);font-style:italic;background:var(--bll);border-left:0.1875rem solid var(--bb);padding:0.3rem 0.6rem;border-radius:0 var(--r-sm) var(--r-sm) 0;display:block;margin-top:0.25rem; }
+.clinical-ref-summary { font-size:0.82rem;color:var(--gy-md);font-style:italic;background:var(--bll);border-left:0.1875rem solid var(--bb);padding:0.3rem 0.6rem;border-radius:0 var(--r-sm) var(--r-sm) 0;display:block;margin-top:0.15rem; }
 .citation-link { color:var(--gdk);text-decoration:none;font-size:0.75em;font-weight:700; }
 .citation-link:hover { text-decoration:underline; }
 
