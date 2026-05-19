@@ -111,31 +111,55 @@
 .nc-grid { display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem; }
 
 /* ── 1. CALLOUT BOX ──────────────────────────────────────── */
-.callout { position:relative;margin-bottom:2rem;overflow:visible;border-radius:var(--r-md); }
-.callout.hb { margin-top:1.75rem;padding-top:1.25rem; }
-.callout-badge { position:absolute;top:-0.75rem;left:1rem;padding:0.2rem 0.8rem;background:var(--glt);border:0.0625rem solid var(--gbr);border-radius:var(--r-pill);font-size:0.75rem;font-weight:500;color:var(--am-dk);white-space:nowrap;letter-spacing:0.06em;text-transform:uppercase; }
-.callout-inner { padding:1.25rem 1.5rem;border-radius:var(--r-md); }
-.callout-inner p { margin:0;font-size:0.9rem;line-height:1.65; }
-
-/* Teal / tip */
-.ca-tip .callout-inner,.ca-teal .callout-inner { border-left:0.25rem solid var(--tl-br);background:var(--tl-lt);color:#064E3B; }
-/* Warning */
-.ca-warn .callout-inner,.ca-warning .callout-inner { border-left:0.25rem solid var(--am-br);background:var(--am-lt);color:var(--am-dk); }
-/* Research */
-.ca-research .callout-inner { border-left:0.25rem solid var(--gr-br);background:var(--gr-lt);color:var(--gr-dk); }
-/* Danger */
-.ca-danger .callout-inner { border-left:0.25rem solid var(--rd-br);background:var(--rd-lt);color:var(--rd-dk); }
-/* Grey */
-.ca-grey .callout-inner { border-left:0.25rem solid var(--gy-br);background:var(--gy-lt);color:var(--gy-dk); }
+.callout { position: relative; margin-bottom: 2rem; border-radius: var(--r-md); }
+.callout.hb { margin-top: 0.8rem; }
+ 
+/* Badge is INSIDE callout-inner so it overlaps the top border */
+.callout-inner {
+  position: relative;
+  overflow: visible;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--r-md);
+}
+.callout.hb .callout-inner { padding-top: 1.6rem; }
+ 
+.callout-badge {
+  position: absolute;
+  top: -0.6rem;         /* half badge height — straddles the top border */
+  left: 1rem;
+  padding: 0.2rem 0.8rem;
+  background: var(--glt);
+  border: 0.0625rem solid var(--gbr);
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--am-dk);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.callout-inner p { margin: 0; font-size: 0.9rem; line-height: 1.65; }
+ 
+/* Light variants */
+.ca-tip .callout-inner, .ca-teal .callout-inner   { border-left: 0.25rem solid var(--tl-br); background: var(--tl-lt); color: #064E3B; }
+.ca-warn .callout-inner, .ca-warning .callout-inner { border-left: 0.25rem solid var(--am-br); background: var(--am-lt); color: var(--am-dk); }
+.ca-research .callout-inner { border-left: 0.25rem solid var(--gr-br); background: var(--gr-lt); color: var(--gr-dk); }
+.ca-danger .callout-inner   { border-left: 0.25rem solid var(--rd-br); background: var(--rd-lt); color: var(--rd-dk); }
+.ca-grey .callout-inner     { border-left: 0.25rem solid var(--gy-br); background: var(--gy-lt); color: var(--gy-dk); }
+ 
 /* Dark variants */
-.ca-tip-dark .callout-inner,.ca-teal-dark .callout-inner { background:var(--tl);border-left:0.25rem solid var(--tl-br);color:#fff; }
-.ca-warn-dark .callout-inner,.ca-warning-dark .callout-inner { background:var(--am-dk);border-left:0.25rem solid var(--am-br);color:#fff; }
-.ca-research-dark .callout-inner { background:var(--gr-dk);border-left:0.25rem solid var(--gr-br);color:#fff; }
-.ca-danger-dark .callout-inner { background:var(--rd-dk);border-left:0.25rem solid var(--rd-br);color:#fff; }
-.ca-grey-dark .callout-inner { background:var(--gy-dk);border-left:0.25rem solid var(--gy-br);color:#fff; }
-/* Dark variant text */
-.ca-tip-dark .callout-inner p,.ca-teal-dark .callout-inner p,.ca-warn-dark .callout-inner p,.ca-warning-dark .callout-inner p,.ca-research-dark .callout-inner p,.ca-danger-dark .callout-inner p,.ca-grey-dark .callout-inner p { color:rgba(255,255,255,0.88); }
-
+.ca-tip-dark .callout-inner, .ca-teal-dark .callout-inner   { background: var(--tl); border-left: 0.25rem solid var(--tl-br); color: #fff; }
+.ca-warn-dark .callout-inner, .ca-warning-dark .callout-inner { background: var(--am-dk); border-left: 0.25rem solid var(--am-br); color: #fff; }
+.ca-research-dark .callout-inner { background: var(--gr-dk); border-left: 0.25rem solid var(--gr-br); color: #fff; }
+.ca-danger-dark .callout-inner   { background: var(--rd-dk); border-left: 0.25rem solid var(--rd-br); color: #fff; }
+.ca-grey-dark .callout-inner     { background: var(--gy-dk); border-left: 0.25rem solid var(--gy-br); color: #fff; }
+ 
+.ca-tip-dark .callout-inner p, .ca-teal-dark .callout-inner p,
+.ca-warn-dark .callout-inner p, .ca-warning-dark .callout-inner p,
+.ca-research-dark .callout-inner p, .ca-danger-dark .callout-inner p,
+.ca-grey-dark .callout-inner p { color: rgba(255,255,255,0.88); }
+ 
 /* ── 2. STATS BAR ────────────────────────────────────────── */
 .statsbar { background:var(--dk-complex);border-radius:var(--r-lg);padding:1.75rem;margin-bottom:2rem;box-shadow:var(--sh-md); }
 .statsbar-heading { font-family:var(--f-head);color:var(--gold);font-size:1rem;margin-bottom:1.25rem;text-align:center; }
