@@ -29,7 +29,7 @@ const components: PortableTextComponents = {
     navigationCardGrid:     ({ value }) => (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
         {value?.cards?.map((card: Record<string, unknown>, i: number) => (
-          <NavigationCard key={i} {...card} />
+          <NavigationCard key={i} {...card as any} />
         ))}
       </div>
     ),
