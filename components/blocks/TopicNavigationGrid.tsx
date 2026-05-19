@@ -1,11 +1,11 @@
 import NavigationCard from './NavigationCard'
- 
+
 interface Item { icon?: string; label: string; slug: string }
 interface Props { items: Item[] }
- 
+
 export default function TopicNavigationGrid({ items }: Props) {
   return (
-    <div>
+    <div className="nc-list-grid">
       {items.map((item, i) => (
         <NavigationCard
           key={i}
@@ -16,4 +16,3 @@ export default function TopicNavigationGrid({ items }: Props) {
     </div>
   )
 }
- 
