@@ -99,8 +99,13 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
   if (!post) notFound()
 
-  const tier = post.tier ? String(post.tier) : '1'
-
+const tier = post.tier ? String(post.tier) : '1'
+const tierLabels: Record<string, string> = {
+  '1': 'Overview Pillar',
+  '2': 'Deep Dive',
+  '3': 'Action Guide',
+}
+const tierLabel = tierLabels[tier] || `Tier ${tier}`
   const childNavItems =
     post.childPosts?.map((child) => ({
       icon: '📖',
