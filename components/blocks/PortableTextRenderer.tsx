@@ -59,7 +59,7 @@ const components: PortableTextComponents = {
     doctorQuote:            ({ value }) => <DocumentQuote {...value} />,
 
     // Classification
-    classificationCards:    ({ value }) => <ClassificationCard cards={value?.cards ?? []} />,
+    classificationCards:    ({ value }) => <ClassificationCard cards={value as any []} />,
     credentialStrip:        ({ value }) => <CredentialStrip items={value?.items ?? []} />,
 
     // ND Family boxes
