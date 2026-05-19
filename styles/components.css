@@ -62,7 +62,7 @@
 .post-tier-badge--2 { background:var(--bl);color:var(--dark);border:0.0625rem solid var(--bb); }
 .post-tier-badge--3 { background:var(--gy-lt);color:var(--gy-dk);border:0.0625rem solid var(--gy-br); }
 .post-title { font-size:clamp(1.75rem,3.5vw,2.5rem);color:var(--navy);margin-bottom:1.5rem;line-height:1.2; }
-.post-featured-image { width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;position:relative;background:var(--glt); }
+.post-featured-image { width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;position:relative;background: transparent; }
 .post-featured-fallback { width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--glt),var(--bll));font-family:var(--f-head);font-size:1.5rem;font-weight:700;color:var(--gdk); }
 .post-meta-row { display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;padding:0.9rem 1.25rem;background:#fff;border:0.0625rem solid var(--gy-br);border-radius:var(--r-md);margin-bottom:2.5rem;font-size:0.875rem;box-shadow:var(--sh-sm); }
 .post-meta-author { font-weight:600;color:var(--navy); }
