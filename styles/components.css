@@ -200,7 +200,7 @@
   align-items: center;
   gap: 0.9rem;
   text-decoration: none;
-  background: var(--nav-grad)
+  background: var(--nav-grad);
   border-radius: calc(var(--r-lg) - 0.4rem);
   padding: 0.85rem 0.9rem;
   color: inherit;
