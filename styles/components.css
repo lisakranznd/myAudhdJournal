@@ -221,6 +221,19 @@
   overflow: hidden;
   position: relative;
 }
+/* Add this new class anywhere in the nav card section */
+.nc-list-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.nc-list-grid .nc-wrap {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 600px) {
+  .nc-list-grid { grid-template-columns: 1fr; }
+}
 .nc-body { flex: 1; min-width: 0; }
 .nc-title { font-family: var(--f-head); font-size: 0.95rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 0.2rem; }
 .nc-desc { font-size: 0.85rem; color: var(--gy-md); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
