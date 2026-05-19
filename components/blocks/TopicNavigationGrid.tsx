@@ -1,24 +1,19 @@
 import Link from 'next/link'
 
-interface TopicItem {
-  icon: string
-  label: string
-  slug: string
-}
+interface Item { icon?: string; label: string; slug: string }
+interface Props { items: Item[] }
 
-interface Props {
-  items: TopicItem[]
-}
-
-export default function TopicNavigationGrid({ items = [] }: Props) {
+export default function TopicNavigationGrid({ items }: Props) {
   return (
-    <div className="topicnav">
-      <div className="topicnav-grid">
+    <div className="tg-wrap">
+      <div className="tg-grid">
         {items.map((item, i) => (
-          <Link key={i} href={`/blog/${item.slug}`} className="topicnav-card">
-            <span className="topicnav-icon">{item.icon}</span>
-            <span className="topicnav-label">{item.label}</span>
-          </Link>
+          <div key={i} className="tg-cell">
+            {item.icon && <span className="tg-icon">{item.icon}</span>}
+            <Link href={`/blog/${item.slug}`} className="tg-card">
+              <div className="tg-label">{item.label}</div>
+            </Link>
+          </div>
         ))}
       </div>
     </div>

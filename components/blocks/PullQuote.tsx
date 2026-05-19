@@ -1,16 +1,11 @@
-type PullQuoteVariant = 'gold' | 'green' | 'blue' | 'danger'
-
-interface Props {
-  variant?: PullQuoteVariant
-  quote: string
-  attribution?: string
-}
+type Variant = 'gold' | 'green' | 'blue' | 'danger'
+interface Props { variant?: Variant; quote: string; attribution?: string }
 
 export default function PullQuote({ variant = 'gold', quote, attribution }: Props) {
   return (
-    <blockquote className={`pullquote pullquote--${variant}`}>
-      <p className="pullquote-text">{quote}</p>
-      {attribution && <cite className="pullquote-attribution">— {attribution}</cite>}
+    <blockquote className={`pq pq-${variant}`}>
+      <p className="pq-text">{quote}</p>
+      {attribution && <cite className="pq-attr">— {attribution}</cite>}
     </blockquote>
   )
 }

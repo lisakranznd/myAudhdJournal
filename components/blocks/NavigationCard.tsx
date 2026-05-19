@@ -1,35 +1,27 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import Image from 'next/image'
 
 interface Props {
   title: string
-  slug: { current: string } | string
+  slug: { current: string }
   metaDescription?: string
   featuredImageUrl?: string
-  tier?: number | string
   label?: string
 }
 
-export default function NavigationCard({ title, slug, metaDescription, featuredImageUrl, tier, label }: Props) {
-  const href = `/blog/${typeof slug === 'string' ? slug : slug?.current}`
-  const tierLabel = label || (tier ? `Tier ${tier}` : 'Article')
-
+export default function NavigationCard({ title, slug, metaDescription, featuredImageUrl, label }: Props) {
   return (
-    <Link href={href} className="navcard">
-      <span className="navcard-tier-badge">{tierLabel}</span>
-      <div className="navcard-image-wrap">
-        {featuredImageUrl ? (
-          <Image src={featuredImageUrl} alt={title} fill style={{ objectFit: 'cover' }} />
-        ) : (
-          <div className="navcard-fallback">8hr Sleep</div>
-        )}
+    <Link href={`/blog/${slug.current}`} className="nav-card">
+      {featuredImageUrl && (
+        <div className="nav-card-img">
+          <Image src={featuredImageUrl} alt={title} fill style={{ objectFit: 'cover' }} sizes="160px" />
+        </div>
+      )}
+      <div className="nav-card-body">
+        {label && <span className="nav-card-label">{label}</span>}
+        <div className="nav-card-title">{title}</div>
+        {metaDescription && <p className="nav-card-desc">{metaDescription}</p>}
       </div>
-      <div className="navcard-content">
-        <h3 className="navcard-title">{title}</h3>
-        {metaDescription && <p className="navcard-desc">{metaDescription}</p>}
-        <span className="navcard-cta">Read article</span>
-      </div>
-      <span className="navcard-arrow">→</span>
     </Link>
   )
 }

@@ -1,31 +1,58 @@
-interface Step {
-  number: number | string
-  heading: string
-  body: string
-}
+interface Step { number: number; heading: string; body: string }
+interface Props { variant?: 'v1' | 'v2' | 'v3'; steps: Step[] }
 
-interface Props {
-  variant: 'v1' | 'v2' | 'v3'
-  steps: Step[]
-  coloured?: boolean
-}
-
-export default function StepElement({ variant = 'v1', steps = [], coloured }: Props) {
-  const cls = `step step--${variant}${coloured ? ' step--coloured' : ''}`
-
-  return (
-    <div className={cls}>
-      <ol className="step-list">
-        {steps.map((step, i) => (
-          <li key={i} className="step-item">
-            <span className="step-number">{step.number ?? i + 1}</span>
-            <div className="step-item-content">
-              {step.heading && <h4 className="step-item-heading">{step.heading}</h4>}
-              {step.body && <p className="step-item-body">{step.body}</p>}
+export default function StepBlock({ variant = 'v1', steps }: Props) {
+  if (variant === 'v1') return (
+    <div className="step-wrap">
+      <ul className="sv1-list">
+        {steps.map((s, i) => (
+          <li key={i}>
+            <div className="sv1-row">
+              <span className="sv1-num">{s.number}</span>
+              <div className="sv1-content">
+                <div className="sv1-head">{s.heading}</div>
+                <div className="sv1-body">{s.body}</div>
+              </div>
             </div>
           </li>
         ))}
-      </ol>
+      </ul>
+    </div>
+  )
+
+  if (variant === 'v2') return (
+    <div className="step-wrap">
+      <ul className="sv2-list">
+        {steps.map((s, i) => (
+          <li key={i}>
+            <div className="sv2-row">
+              <span className="sv2-num">{s.number}</span>
+              <div className="sv2-content">
+                <div className="sv2-head">{s.heading}</div>
+                <div className="sv2-body">{s.body}</div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
+  return (
+    <div className="step-wrap">
+      <ul className="sv3-list">
+        {steps.map((s, i) => (
+          <li key={i}>
+            <div className="sv3-wrap">
+              <div className="sv3-card">
+                <span className="sv3-badge">{s.number}</span>
+                <div className="sv3-head">{s.heading}</div>
+                <div className="sv3-body">{s.body}</div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
