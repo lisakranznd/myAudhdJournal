@@ -362,7 +362,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .nc-list-grid .nc-wrap { margin-top:0.75rem;margin-bottom:0.5rem; }
 @media (max-width:600px) { .nc-list-grid{grid-template-columns:1fr;} }
 /* Grid wrapper for multiple nav cards */
-.nc-grid { display:flex;flex-direction:column;gap:0;margin-bottom:2rem; }
+.nc-grid { display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem; 
 
 /* Dark CTA nav card */
 .nc-cta-dark { background:var(--gold-wrap);border-radius:var(--r-lg);padding:0.65rem;position:relative;overflow:visible;margin-bottom:2.5rem; }
