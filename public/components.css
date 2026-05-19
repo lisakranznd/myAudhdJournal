@@ -181,7 +181,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .post-tier-badge--2 { background:var(--bl);color:var(--dark);border:0.0625rem solid var(--bb); }
 .post-tier-badge--3 { background:var(--gy-lt);color:var(--gy-dk);border:0.0625rem solid var(--gy-br); }
 .post-title { font-size:clamp(1.75rem,3.5vw,2.5rem);color:var(--navy);margin-bottom:1.5rem;line-height:1.2; }
-.post-featured-image { width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;position:relative;background:transparent; }
+.post-featured-image { width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;position:relative;background:var(--glt); }
 .post-featured-fallback { width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--glt),var(--bll));font-family:var(--f-head);font-size:1.5rem;font-weight:700;color:var(--gdk); }
 .post-meta-row { display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;padding:0.9rem 1.25rem;background:#fff;border:0.0625rem solid var(--gy-br);border-radius:var(--r-md);margin-bottom:2.5rem;font-size:0.875rem;box-shadow:var(--sh-sm); }
 .post-meta-author { font-weight:600;color:var(--navy); }
@@ -249,8 +249,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .postcard-title { font-family:var(--f-head);font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
 .postcard-desc { font-size:0.875rem;color:var(--gy-md);line-height:1.55;flex:1;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
 .postcard-readmore { font-size:0.875rem;font-weight:600;color:var(--gdk);display:inline-flex;align-items:center;gap:0.25rem;border-bottom:0.0625rem solid var(--gold);align-self:flex-start;padding-bottom:1px; }
-.ca-warn-dark .callout-inner, .ca-warning-dark .callout-inner { background: var(--am-dk); border-left: 0.25rem solid var(--am-br); color: #fff; }
-.ca-warn-dark .callout-inner p, .ca-warning-dark .callout-inner p { color: rgba(255,255,255,0.88); }
+
 
 /* ============================================================
    COMPONENT 01 — CALLOUT BOX
@@ -1128,7 +1127,8 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .mb-2 { margin-bottom:2rem; }
 .mt-4 { margin-top:4rem; }
 .mt-2 { margin-top:2rem; }
-/* ── EVIDENCE LIST ───────────────────────────────────────── */
+
+/* Entry List Component */
 .elist-wrap { background:#fff;border:0.0625rem solid var(--gy-br);border-radius:var(--r-lg);padding:1.25rem 1.4rem;box-shadow:var(--sh-sm);margin-bottom:2rem; }
 .elist-heading { font-family:var(--f-head);font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:1rem; }
 .elist-rows { display:flex;flex-direction:column;gap:0; }
@@ -1139,7 +1139,4 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .elist-label { font-family:var(--f-head);font-size:0.9rem;font-weight:700;color:var(--navy);line-height:1.3; }
 .elist-divider { width:0.0625rem;background:var(--gy-br);align-self:stretch; }
 .elist-body { font-size:0.9rem;color:var(--gy-dk);line-height:1.65; }
-@media (max-width:560px) {
-  .elist-row { grid-template-columns:1fr;gap:0.5rem; }
-  .elist-divider { display:none; }
-}
+@media (max-width:560px) { .elist-row{grid-template-columns:1fr;gap:0.5rem;} .elist-divider{display:none;} }
