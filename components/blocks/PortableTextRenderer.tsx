@@ -59,14 +59,14 @@ const components: PortableTextComponents = {
     doctorQuote:            ({ value }) => <DocumentQuote {...value} />,
 
     // Classification
-    classificationCards:    ({ value }) => <ClassificationCard cards={value as any []} />,
+    classificationCards:    ({ value }) => <ClassificationCard cards={(...value as any) []} />,
     credentialStrip:        ({ value }) => <CredentialStrip items={value?.items ?? []} />,
 
     // ND Family boxes
-    autismBox:              ({ value }) => <NdFamilyBox variant="autism" {...value as any} />,
+    autismBox:              ({ value }) => <NdFamilyBox variant="autism" {...(value as any)} />,
     adhdBox:                ({ value }) => <NdFamilyBox variant="adhd" {...value} />,
     auDhdBox:               ({ value }) => <NdFamilyBox variant="audhd" {...value} />,
-    autismAdhdComparison:   ({ value }) => <ComparisonBlock {...value} />,
+    autismAdhdComparison:   ({ value }) => <Neutralcomparison{...(value as any)} />,
     neurodivergentInsightBox: ({ value }) => <CalloutBox variant="teal" label={value?.label} body={value?.body} />,
     sharehouseInsightBox:   ({ value }) => <SharehouseInsight {...value} />,
 
