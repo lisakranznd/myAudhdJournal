@@ -284,6 +284,10 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 /* Warning — amber */
 .ca-warn .callout-inner, .ca-warning .callout-inner { border-left:0.25rem solid var(--am-br);background:radial-gradient(ellipse 200% 150% at 0% 100%,#FCD34D,#FDE68A 25%,#FEF3C7 55%,#FFFBEB 80%,#FFFDF7);color:var(--am-dk); }
 .ca-warn .callout-badge, .ca-warning .callout-badge { background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#C8820A;color:var(--am-dk); }
+
+.ca-warn-dark .callout-inner, .ca-warning-dark .callout-inner { background: linear-gradient(135deg, #78350F, #5A2800); border-left: 0.25rem solid var(--am-br); border-radius: var(--r-md); }
+.ca-warn-dark .callout-badge, .ca-warning-dark .callout-badge { background: var(--am-dk); border-color: var(--am-br); color: var(--am-br); }
+.ca-warn-dark .callout-inner p, .ca-warning-dark .callout-inner p { color: rgba(255,255,255,0.88); }
 /* Research — blue */
 .ca-research .callout-inner { border-left:0.25rem solid var(--bb);background:radial-gradient(ellipse 200% 150% at 100% 0%,#93C5FD,#BFDBFE 25%,#DBEAFE 55%,#EFF6FF 80%,#F8FAFF);color:var(--dark); }
 .ca-research .callout-badge { background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:var(--bb);color:var(--dark); }
