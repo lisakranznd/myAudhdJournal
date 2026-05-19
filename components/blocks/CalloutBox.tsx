@@ -14,8 +14,8 @@ interface Props {
 export default function CalloutBox({ variant = 'tip', label, body, children }: Props) {
   return (
     <div className={`callout ca-${variant}${label ? ' hb' : ''}`}>
-      {label && <span className="callout-badge">{label}</span>}
       <div className="callout-inner">
+        {label && <span className="callout-badge">{label}</span>}
         {body && <p>{body}</p>}
         {children}
       </div>
