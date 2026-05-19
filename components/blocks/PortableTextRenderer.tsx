@@ -63,7 +63,7 @@ const components: PortableTextComponents = {
     credentialStrip:        ({ value }) => <CredentialStrip items={value?.items ?? []} />,
 
     // ND Family boxes
-    autismBox:              ({ value }) => <NdFamilyBox variant="autism" {...value} />,
+    autismBox:              ({ value }) => <NdFamilyBox variant="autism" {...value as any} />,
     adhdBox:                ({ value }) => <NdFamilyBox variant="adhd" {...value} />,
     auDhdBox:               ({ value }) => <NdFamilyBox variant="audhd" {...value} />,
     autismAdhdComparison:   ({ value }) => <ComparisonBlock {...value} />,
