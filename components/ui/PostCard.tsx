@@ -39,9 +39,9 @@ export default function PostCard({ post }: Props) {
       </div>
       <div className="postcard-body">
         <div className="postcard-meta">
-          <span className={`postcard-tier postcard-tier--${tier}`}>
-            Tier {tier}
-          </span>
+<span className={`postcard-tier postcard-tier--${post.tier}`}>
+  {{ 1: 'Overview Pillar', 2: 'Deep Dive', 3: 'Action Guide' }[Number(post.tier)] || `Tier ${post.tier}`}
+</span>
           {post.categoryTitle && (
             <span className="postcard-category">{post.categoryTitle}</span>
           )}
