@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import '@/styles/globals.css'
-<link rel="stylesheet" href="/components.css" />
 
 export const metadata: Metadata = {
   title: '8hr Sleep — Science-backed sleep for AuDHD adults',
@@ -12,6 +11,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="stylesheet" href="/components.css" />
+      </head>
       <body>
         <Header />
         <main>{children}</main>
