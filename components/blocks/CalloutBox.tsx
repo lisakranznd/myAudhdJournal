@@ -2,7 +2,7 @@ import React from 'react'
 
 type CalloutVariant =
   | 'tip' | 'teal' | 'warn' | 'warning' | 'research' | 'danger' | 'grey'
-  | 'tip-dark' | 'teal-dark' | 'warn-dark' | 'warning-dark' | 'research-dark' | 'danger-dark' | 'grey-dark'
+  | 'tip-dark' | 'teal-dark' | 'warn-dark' | 'warning-dark' | 'research-dark' | 'danger-dark' | 'grey-dark' | 'nd'
 
 interface Props {
   variant?: CalloutVariant
