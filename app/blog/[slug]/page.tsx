@@ -116,9 +116,10 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
   return (
     <article className="post-layout">
 
-      <span className={`post-tier-badge post-tier-badge--${tier}`}>
-        Tier {tier}
-      </span>
+     <span className={`post-tier-badge post-tier-badge--${tier}`}>
+  {tierLabel}
+</span>
+
 
       <h1 className="post-title">{post.title}</h1>
 
