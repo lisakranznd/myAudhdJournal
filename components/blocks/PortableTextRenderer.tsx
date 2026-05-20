@@ -17,6 +17,12 @@ import NeutralComparison from './NeutralComparison'
 import PullQuote from './PullQuote'
 import DoctorQuote from './DoctorQuote'
 import NewspaperColumns from './NewspaperColumns'
+import { PortableText } from '@portabletext/react'
+import { portableTextComponents } from './portableTextConfig'
+
+export default function PortableTextRenderer({ value }: any) {
+  return <PortableText value={value} components={portableTextComponents} />
+}
 
 // Extended components (17–30)
 import SectionCard from './SectionCard'
