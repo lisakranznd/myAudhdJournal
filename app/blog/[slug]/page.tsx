@@ -8,6 +8,7 @@ import NavigationCard from '@/components/blocks/NavigationCard'
 import TopicNavigationGrid from '@/components/blocks/TopicNavigationGrid'
 
 export const revalidate = 60
+export const dynamicParams = true
 
 interface SlugPost {
   title: string
