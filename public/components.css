@@ -108,7 +108,7 @@
   --f-head:     'Lora', Georgia, serif;
   --f-body:     'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
   /* Body text breathing room */
-body { letter-spacing: 0.07em; line-height: 1.75; }
+body { letter-spacing: 0.03em; line-height: 1.4; }
 
 /* Heading letter spacing */
 h1, h2, h3 { letter-spacing: 0.01em; }
