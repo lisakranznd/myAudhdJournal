@@ -38,5 +38,5 @@ export const POST_BY_SLUG_QUERY = `
 `
 
 export const ALL_SLUGS_QUERY = `
-  *[_type == "post"] { "slug": slug.current }
+  *[_type == "post" && defined(slug.current)] { "slug": slug.current }
 `
