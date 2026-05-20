@@ -2,19 +2,36 @@ import { PortableText } from '@portabletext/react'
 import CalloutBox from './CalloutBox'
 import ClassificationCards from './ClassificationCards'
 import EvidenceList from './EvidenceList'
-import NdFamilyBoxGroup from './NdFamilyBoxGroup'
 import NeutralComparison from './NeutralComparison'
 import StudyCard from './StudyCard'
 
+// Inline renderer for content inside the white body section.
+// ndFamilyBoxGroup and checklistBlock are rendered inline here
+// to avoid circular imports. fancyHeading cannot contain itself.
 const contentComponents = {
   types: {
-    calloutBox:          ({ value }: any) => <CalloutBox {...value} />,
-    classificationCards: ({ value }: any) => <ClassificationCards {...value} />,
-    evidenceList:        ({ value }: any) => <EvidenceList items={value?.items ?? []} heading={value?.heading} />,
-    ndFamilyBoxGroup:    ({ value }: any) => <NdFamilyBoxGroup {...value} />,
-    neutralComparison:   ({ value }: any) => <NeutralComparison {...value} />,
-    studyCard:           ({ value }: any) => <StudyCard {...value} />,
-    checklistBlock:      ({ value }: any) => (
+
+    calloutBox: ({ value }: any) => (
+      <CalloutBox {...value} />
+    ),
+
+    classificationCards: ({ value }: any) => (
+      <ClassificationCards {...value} />
+    ),
+
+    evidenceList: ({ value }: any) => (
+      <EvidenceList items={value?.items ?? []} heading={value?.heading} />
+    ),
+
+    neutralComparison: ({ value }: any) => (
+      <NeutralComparison {...value} />
+    ),
+
+    studyCard: ({ value }: any) => (
+      <StudyCard {...value} />
+    ),
+
+    checklistBlock: ({ value }: any) => (
       <div className="checklist">
         {value?.heading && <h3 className="checklist-heading">{value.heading}</h3>}
         <ul className="checklist-list">
@@ -27,7 +44,47 @@ const contentComponents = {
         </ul>
       </div>
     ),
+
+    ndFamilyBoxGroup: ({ value }: any) => (
+      <div style={{ position: 'relative', marginTop: '1.75rem', marginBottom: '2rem', overflow: 'visible' }}>
+        {value?.topLabel && <span className="nd-top">{value.topLabel}</span>}
+        <div className="nd-grid">
+          {value?.adhdBox && (
+            <div className="nd-outer">
+              <span className="nd-top">ADHD</span>
+              <span className="nd-side">ADHD</span>
+              <div className="nd-adhd-card">
+                <h3 className="nd-head">{value.adhdBox.heading}</h3>
+                <p className="nd-body">{value.adhdBox.body}</p>
+              </div>
+            </div>
+          )}
+          {value?.auDhdBox && (
+            <div className="nd-outer">
+              <span className="nd-top">AuDHD</span>
+              <span className="nd-side">AuDHD</span>
+              <div className="nd-audhd-card">
+                <h3 className="nd-head">{value.auDhdBox.heading}</h3>
+                <p className="nd-body">{value.auDhdBox.body}</p>
+              </div>
+            </div>
+          )}
+          {value?.autismBox && (
+            <div className="nd-outer">
+              <span className="nd-top">Autism</span>
+              <span className="nd-side">ASD</span>
+              <div className="nd-autism-card">
+                <h3 className="nd-head">{value.autismBox.heading}</h3>
+                <p className="nd-body">{value.autismBox.body}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    ),
+
   },
+
   block: {
     normal: ({ children }: any) => <p>{children}</p>,
     h3:     ({ children }: any) => <h3>{children}</h3>,
