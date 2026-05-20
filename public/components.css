@@ -263,7 +263,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
              ca-tip-dark ca-warn-dark ca-research-dark ca-danger-dark ca-grey-dark
    Add .hb when using a badge (adds top padding + margin)
    ============================================================ */
-.callout { position:relative;margin-bottom:2rem;border-radius:var(--r-md); }
+.callout { position:relative;margin-bottom:2rem;border-radius:var(--r-md); margin-top: 2.5rem;}
 .callout.hb { margin-top:1.5rem; }
 .callout-inner { position:relative;overflow:visible;padding:1.25rem 1.5rem;border-radius:var(--r-md); }
 .callout.hb .callout-inner { padding-top:1.75rem; }
