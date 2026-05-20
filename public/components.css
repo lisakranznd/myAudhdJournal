@@ -175,7 +175,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .footer-copyright { font-size:0.85;color:rgba(255,255,255,.35);border-top:0.0625rem solid rgba(255,255,255,.08);padding-top:1.5rem;margin-top:1.5rem; }
 
 /* ── POST PAGE LAYOUT ── */
-.post-layout { max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem; }
+.post-layout { max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 5rem; }
 .post-tier-badge { display:inline-block;padding:0.3rem 0.9rem;border-radius:var(--r-pill);font-size:0.85;font-weight:700;margin-bottom:1rem; }
 .post-tier-badge--1 { background:linear-gradient(135deg,var(--gold),var(--gdk));color:#fff; }
 .post-tier-badge--2 { background:var(--bl);color:var(--dark);border:0.0625rem solid var(--bb); }
