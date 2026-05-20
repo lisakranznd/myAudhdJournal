@@ -1,5 +1,16 @@
-interface Props { variant: 'autism' | 'adhd' | 'audhd'; heading: string; body: string; topLabel?: string; sideLabel?: string }
-const defaults = { autism: { topLabel: 'Autism', sideLabel: 'ASD' }, adhd: { topLabel: 'ADHD', sideLabel: 'ADHD' }, audhd: { topLabel: 'AuDHD', sideLabel: 'AuDHD' } }
+interface Props {
+  variant: 'autism' | 'adhd' | 'audhd'
+  heading: string
+  body: string
+  topLabel?: string
+  sideLabel?: string
+}
+
+const defaults = {
+  autism: { topLabel: 'Autism', sideLabel: 'ASD' },
+  adhd:   { topLabel: 'ADHD',   sideLabel: 'ADHD' },
+  audhd:  { topLabel: 'AuDHD',  sideLabel: 'AuDHD' },
+}
 
 export default function NdFamilyBox({ variant, heading, body, topLabel, sideLabel }: Props) {
   const d = defaults[variant]
