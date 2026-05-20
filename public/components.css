@@ -109,7 +109,7 @@
   --f-body:     'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
   /* Body text breathing room */
 body { letter-spacing: 0.02em; line-height: 1.4; }
-
+body, p { font-family: var(--f-body); }
 /* Heading letter spacing */
 h1, h2, h3 { letter-spacing: 0.01em; }
 
