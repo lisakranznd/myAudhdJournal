@@ -46,7 +46,7 @@ const contentComponents = {
     ),
 
     ndFamilyBoxGroup: ({ value }: any) => (
-      <div style={{ position: 'relative', marginTop: '5rem', marginBottom: '2rem', overflow: 'visible' }}>
+      <div style={{ position: 'relative', marginTop: '2rem', marginBottom: '2rem', overflow: 'visible' }}>
         {value?.topLabel && <span className="nd-top">{value.topLabel}</span>}
         <div className="nd-grid">
           {value?.adhdBox && (
