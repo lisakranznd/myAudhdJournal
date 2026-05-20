@@ -993,7 +993,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .study-body { padding:1rem 1.4rem; }
 .study-finding { font-family:var(--f-head);font-style:italic;font-size:1rem;color:var(--navy);line-height:1.5;margin-bottom:0.65rem;padding-left:1rem;border-left:0.25rem solid var(--gold); }
 .study-detail { font-size:0.92rem;color:var(--gy-md);line-height:1.6;margin-bottom:0.5rem; }
-.study-footer { display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem; }
+.study-footer { display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;   padding: 0 1.5rem 1rem; }
 
 
 /* ============================================================
