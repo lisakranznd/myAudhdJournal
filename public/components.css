@@ -105,7 +105,7 @@
   --nd-audhd:   radial-gradient(ellipse 160% 130% at 10% 15%, #FFE566, #FFD840 18%, #FFC040 35%, #FFAA30 50%, #E88020 65%, #C86010 80%, #A04808);
 
   /* TYPOGRAPHY */
-  --f-head:     'Playfair Display', Georgia, serif;
+  --f-head:     'Lora', Georgia, serif;
   --f-body:     'Source Sans 3', 'Segoe UI', sans-serif;
 
   /* BORDER RADIUS */
