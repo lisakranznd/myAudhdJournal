@@ -817,6 +817,8 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .fshc-head-audhd .fshc-right-label,.fshc-head-audhd .fshc-right-sub { color:rgba(10,18,40,.6); }
 .fshc-body-rule-audhd { background:linear-gradient(90deg,var(--navy),var(--dark),transparent); }
 
+.cmp-autism { background: var(--nd-autism); border-right: 0.0625rem solid var(--navy); }
+.cmp-adhd   { background: var(--nd-adhd); }
 
 /* ============================================================
    COMPONENT 22 — TIMELINE
