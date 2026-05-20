@@ -1,12 +1,23 @@
 interface Col { heading: string; items: string[] }
 interface Props {
-  variant?: 'grey-blue' | 'gold-blue' | 'teal-grey'
+  variant?: 'grey-blue' | 'gold-blue' | 'teal-grey' | 'autism-adhd'
   left: Col
   right: Col
 }
 
-const leftClass: Record<string, string> = { 'grey-blue': 'cmp-grey', 'gold-blue': 'cmp-gold', 'teal-grey': 'cmp-teal' }
-const rightClass: Record<string, string> = { 'grey-blue': 'cmp-blue', 'gold-blue': 'cmp-blue', 'teal-grey': 'cmp-grey' }
+const leftClass: Record<string, string> = {
+  'grey-blue':   'cmp-grey',
+  'gold-blue':   'cmp-gold',
+  'teal-grey':   'cmp-teal',
+  'autism-adhd': 'cmp-autism',
+}
+
+const rightClass: Record<string, string> = {
+  'grey-blue':   'cmp-blue',
+  'gold-blue':   'cmp-blue',
+  'teal-grey':   'cmp-grey',
+  'autism-adhd': 'cmp-adhd',
+}
 
 export default function NeutralComparison({ variant = 'grey-blue', left, right }: Props) {
   if (!left || !right) return null
