@@ -108,10 +108,6 @@
   --f-head:     'Lora', Georgia, serif;
   --f-body:     'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
   /* Body text breathing room */
-body { letter-spacing: 0.02em; line-height: 1.4; }
-body, p { font-family: var(--f-body); }
-/* Heading letter spacing */
-h1, h2, h3 { letter-spacing: 0.01em; }
 
   /* BORDER RADIUS */
   --r-xs:       0.1875rem;
@@ -139,7 +135,13 @@ body {
   color: var(--gy-dk);
   line-height: 1.4;
   font-size: 1rem;
+   letter-spacing: 0.015em;
 }
+body { letter-spacing: 0.02em; line-height: 1.4; }
+body, p { font-family: var(--f-body); }
+/* Heading letter spacing */
+h1, h2, h3 { letter-spacing: 0.01em; }
+
 h1, h2, h3, h4, h5 {
   font-family: var(--f-head);
   line-height: 1.25;
