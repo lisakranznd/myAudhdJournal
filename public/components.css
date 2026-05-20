@@ -643,7 +643,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
   padding:2rem 2rem 2.5rem;
   box-shadow:var(--sh-sm);
   border:0.0625rem solid var(--gy-br);
-  margin-top:6rem;
+  margin-top:12rem;
   margin-bottom:2rem;
  
 }
