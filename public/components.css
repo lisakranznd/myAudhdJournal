@@ -762,6 +762,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
   border-radius:0 0 var(--r-lg) var(--r-lg);
   border:0.0625rem solid var(--gy-br);border-top:none;
   padding:1.5rem 1.75rem;
+  overflow: visible;
 }
 .fshc-body-rule { height:0.1875rem;margin:-1.5rem -1.75rem 1.25rem;border-radius:0; }
 .fshc-body p { font-size:1rem;color:var(--gy-dk);line-height:1.7;margin-bottom:0.75rem; }
