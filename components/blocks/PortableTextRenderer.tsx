@@ -12,6 +12,7 @@ import ProConSplit from './ProConSplit'
 import ClassificationCards from './ClassificationCards'
 import CredentialStrip from './CredentialStrip'
 import NdFamilyBox from './NdFamilyBox'
+import NdFamilyBoxGroup from './NdFamilyBoxGroup'
 import SharehouseInsight from './SharehouseInsight'
 import NeutralComparison from './NeutralComparison'
 import PullQuote from './PullQuote'
@@ -100,6 +101,8 @@ const components: PortableTextComponents = {
     autismBox:                ({ value }) => <NdFamilyBox variant="autism" {...(value as any)} />,
     adhdBox:                  ({ value }) => <NdFamilyBox variant="adhd" {...(value as any)} />,
     auDhdBox:                 ({ value }) => <NdFamilyBox variant="audhd" {...(value as any)} />,
+    // In the ── ND Family ── section, add:
+ndFamilyBoxGroup: ({ value }) => <NdFamilyBoxGroup {...(value as any)} />,
     sharehouseInsightBox:     ({ value }) => <SharehouseInsight {...(value as any)} />,
 
     // ── CTA ──────────────────────────────────────────────────────
