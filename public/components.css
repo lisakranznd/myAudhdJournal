@@ -509,7 +509,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
    Badges: .nd-top (overlaps top border), .nd-side (centred on left edge, rotated)
    AuDHD word: wrap "AuDHD" text in <span class="audhd-word"> to prevent flex gap splitting
    ============================================================ */
-.nd-outer { position:relative;margin-bottom:2rem;margin-top:1.75rem;overflow:visible;border-radius:var(--r-lg); }
+.nd-outer { position:relative;margin-bottom:2rem;margin-top:2.5rem;overflow:visible;border-radius:var(--r-lg); }
 .nd-top {
   position:absolute;top:-0.75rem;left:1.25rem;z-index:10;
   display:inline-flex;align-items:center;gap:0.3rem;
