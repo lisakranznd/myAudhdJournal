@@ -509,7 +509,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
    Badges: .nd-top (overlaps top border), .nd-side (centred on left edge, rotated)
    AuDHD word: wrap "AuDHD" text in <span class="audhd-word"> to prevent flex gap splitting
    ============================================================ */
-.nd-outer { position:relative;margin-bottom:2rem;margin-top:5rem;overflow:visible;border-radius:var(--r-lg); }
+.nd-outer { position:relative;margin-bottom:2rem;margin-top:5rem;overflow:visible;border-radius:var(--r-lg); display: flex; flex-direction: column; }
 .nd-top {
   position:absolute;top:-0.75rem;left:50%;transform:translateX(-50%);z-index:10;
   display:inline-flex;align-items:center;gap:0.3rem;
@@ -529,9 +529,9 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .audhd-word { letter-spacing:0;display:inline; }
 .blue-u { color:#60A8E8; }
 /* Card backgrounds */
-.nd-autism-card { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-autism);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:var(--sh-in); }
-.nd-adhd-card   { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-adhd);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:var(--sh-in); }
-.nd-audhd-card  { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-audhd);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:inset 0 0.125rem 0.875rem rgba(0,0,0,.12); }
+.nd-autism-card { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-autism);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:var(--sh-in); flex: 1; }
+.nd-adhd-card   { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-adhd);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:var(--sh-in); flex: 1; }
+.nd-audhd-card  { border-radius:var(--r-lg);border:0.0625rem solid var(--navy);background:var(--nd-audhd);padding:1.4rem 1rem 0.9rem 1.5rem;box-shadow:inset 0 0.125rem 0.875rem rgba(0,0,0,.12); flex: 1;  }
 .nd-head { font-family:var(--f-head);font-size:0.95rem;font-weight:700;margin-bottom:0.35rem; }
 .nd-autism-card .nd-head { color:#5A3E00; }
 .nd-adhd-card .nd-head   { color:#5A2800; }
