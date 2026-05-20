@@ -107,6 +107,11 @@
   /* TYPOGRAPHY */
   --f-head:     'Lora', Georgia, serif;
   --f-body:     'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  /* Body text breathing room */
+body { letter-spacing: 0.02em; line-height: 1.75; }
+
+/* Heading letter spacing */
+h1, h2, h3 { letter-spacing: 0.01em; }
 
   /* BORDER RADIUS */
   --r-xs:       0.1875rem;
