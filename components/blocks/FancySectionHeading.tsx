@@ -1,11 +1,26 @@
 type Variant = 'gold' | 'dark' | 'blue' | 'teal' | 'audhd'
 
 interface Props {
-  variant?: Variant; eyebrow?: string; heading: string; subheading?: string
-  body?: string; rightValue?: string; rightLabel?: string; rightSub?: string
+  variant?: Variant
+  eyebrow?: string
+  heading: string
+  subheading?: string
+  body?: string
+  rightValue?: string
+  rightLabel?: string
+  rightSub?: string
 }
 
-export default function FancySectionHeading({ variant = 'gold', eyebrow, heading, subheading, body, rightValue, rightLabel, rightSub }: Props) {
+export default function FancySectionHeading({
+  variant = 'gold',
+  eyebrow,
+  heading,
+  subheading,
+  body,
+  rightValue,
+  rightLabel,
+  rightSub
+}: Props) {
   return (
     <div className="fshc-wrap">
       <div className={`fshc-head fshc-head-${variant}`}>
