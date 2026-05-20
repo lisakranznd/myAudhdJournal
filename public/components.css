@@ -541,7 +541,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .nd-adhd-card .nd-body   { color:#6A3010; }
 .nd-audhd-card .nd-body  { color:rgba(10,18,40,.72); }
 /* Grid layout helper */
-.nd-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem;margin-left:1.25rem;margin-top:3rem;margin-bottom:2rem; }
+.nd-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem;margin-left:1.25rem;margin-top:3rem;margin-bottom:2rem; align-items: stretch;}
 @media (max-width:768px) { .nd-grid{grid-template-columns:1fr 1fr;gap:2rem;margin-left:0.75rem;} }
 @media (max-width:480px) { .nd-grid{grid-template-columns:1fr;margin-left:0.5rem;} }
 
