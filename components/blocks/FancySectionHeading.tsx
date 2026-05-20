@@ -24,6 +24,7 @@ export default function FancySectionHeading({ variant = 'gold', eyebrow, heading
         <div className="fshc-body">
           <div className={`fshc-body-rule fshc-body-rule-${variant}`}>
             <p style={{ fontSize: '0.9rem', color: 'var(--gy-dk)', lineHeight: '1.65', margin: 0 }}>{body}</p>
+             <p>{value.body}</p>
           </div>
         </div>
       )}
