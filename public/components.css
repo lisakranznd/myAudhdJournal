@@ -760,7 +760,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
   align-self:stretch;justify-content:center;
 }
 .fshc-eyebrow { font-size:0.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.4rem; }
-.fshc-heading { font-family:var(--f-head);font-size:1.4rem;font-weight:700;line-height:1.2;margin-bottom:0.5rem; }
+.fshc-heading { font-family:var(--f-head);font-size:1.6rem;font-weight:700;line-height:1.2;margin-bottom:0.5rem; }
 .fshc-rule { width:5rem;height:0.25rem;border-radius:0.125rem;margin-bottom:0.6rem; }
 .fshc-sub { font-size:1rem;line-height:1.6;margin-bottom:0.65rem; }
 .fshc-pills { display:flex;flex-wrap:wrap;gap:0.25rem; }
