@@ -137,15 +137,15 @@ body {
   font-size: 1rem;
    letter-spacing: 0.015em;
 }
-body { letter-spacing: 0.02em; line-height: 1.4; }
+
 body, p { font-family: var(--f-body); }
-/* Heading letter spacing */
-h1, h2, h3 { letter-spacing: 0.01em; }
+
 
 h1, h2, h3, h4, h5 {
   font-family: var(--f-head);
   line-height: 1.25;
   color: var(--navy);
+     letter-spacing: 0.015em;
 }
 a { color: var(--mid); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -201,7 +201,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 
 /* Post body typography */
 .post-body { font-size:1rem;line-height:1.4;color:var(--gy-dk); }
-.post-body h2 { font-family:var(--f-head);font-size:1.5rem;color:var(--navy);margin-bottom:0.85 rem; }
+.post-body h2 { font-family:var(--f-head);font-size:1.5rem;color:var(--navy);margin-bottom:0.85rem; }
 .post-body h3 { font-family:var(--f-head);font-size:1.3rem;color:var(--navy);margin-top:1.5rem;margin-bottom:0.5rem; }
 .post-body p { margin-bottom:1.1rem; }
 .post-body strong { color:var(--navy);font-weight:600; }
