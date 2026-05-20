@@ -1,25 +1,20 @@
-type Variant = 'gold' | 'dark' | 'blue' | 'teal' | 'audhd'
+import { PortableText } from '@portabletext/react'
+import { portableTextComponents } from './portableTextConfig'
 
 interface Props {
-  variant?: Variant
+  variant?: 'gold' | 'dark' | 'blue' | 'teal' | 'audhd'
   eyebrow?: string
   heading: string
   subheading?: string
-  body?: string
+  content?: any[]
   rightValue?: string
   rightLabel?: string
   rightSub?: string
 }
 
 export default function FancySectionHeading({
-  variant = 'gold',
-  eyebrow,
-  heading,
-  subheading,
-  body,
-  rightValue,
-  rightLabel,
-  rightSub
+  variant = 'gold', eyebrow, heading, subheading,
+  content, rightValue, rightLabel, rightSub
 }: Props) {
   return (
     <div className="fshc-wrap">
@@ -37,10 +32,10 @@ export default function FancySectionHeading({
           </div>
         )}
       </div>
-      {body && (
+      {content && content.length > 0 && (
         <div className="fshc-body">
           <div className={`fshc-body-rule fshc-body-rule-${variant}`} />
-          <p>{body}</p>
+          <PortableText value={content} components={portableTextComponents} />
         </div>
       )}
     </div>
