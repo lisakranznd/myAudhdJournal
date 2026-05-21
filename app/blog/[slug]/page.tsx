@@ -140,7 +140,7 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
           <div className="post-featured-fallback">8hr Sleep</div>
         )}
       </div>
-</div>
+
 
       <div className="post-meta-row">
 <span className="post-meta-author">Lisa Kranz</span>
