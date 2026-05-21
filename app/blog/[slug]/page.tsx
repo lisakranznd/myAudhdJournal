@@ -6,6 +6,7 @@ import { POST_BY_SLUG_QUERY, ALL_SLUGS_QUERY } from '@/lib/queries'
 import PortableTextRenderer from '@/components/blocks/PortableTextRenderer'
 import NavigationCard from '@/components/blocks/NavigationCard'
 import TopicNavigationGrid from '@/components/blocks/TopicNavigationGrid'
+import AuthorCard from '@/components/blocks/AuthorCard'
 
 export const revalidate = 60
 export const dynamicParams = true
