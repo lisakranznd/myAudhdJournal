@@ -141,16 +141,8 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
         )}
       </div>
 
-      <div className="post-meta-row">
-        {post.authorName && (
-          <>
-            <span className="post-meta-author">{post.authorName}</span>
-            {post.authorCredentials && (
-              <span className="post-meta-credentials">{post.authorCredentials}</span>
-            )}
-            <span className="post-meta-sep">|</span>
-          </>
-        )}
+<span className="post-meta-author">Lisa Kranz</span>
+<span className="post-meta-sep">|</span>
         {post.categoryTitle && (
           <>
             <span className="post-meta-category">{post.categoryTitle}</span>
