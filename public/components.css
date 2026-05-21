@@ -1194,3 +1194,14 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   .fshc-head { padding: 0.75rem 0.5rem; }
   .fshc-body { padding: 0.75rem 0.5rem; }
 }
+@media (max-width:640px) {
+  .fshc-head { flex-direction: column; }
+  .fshc-right { 
+    text-align: left; 
+    border-left: none; 
+    border-top: none;
+    padding-top: 0.75rem; 
+    margin-top: 0.75rem;
+    padding-left: 0;
+  }
+}
