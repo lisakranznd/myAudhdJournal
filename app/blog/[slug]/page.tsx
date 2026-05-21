@@ -7,6 +7,7 @@ import PortableTextRenderer from '@/components/blocks/PortableTextRenderer'
 import NavigationCard from '@/components/blocks/NavigationCard'
 import TopicNavigationGrid from '@/components/blocks/TopicNavigationGrid'
 import AuthorCard from '@/components/blocks/AuthorCard'
+import { gravatarUrl, AUTHOR } from '@/lib/author'
 
 export const revalidate = 60
 export const dynamicParams = true
