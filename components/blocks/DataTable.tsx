@@ -24,7 +24,8 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
                   <td key={j}>
                     {typeof cell === 'string'
                       ? cell
-                      : <span className={`td-pill ${statusClass[cell.status || 'blue']}`}>{cell.text}</span>
+                      : <span className={`td-pill ${statusClass[(cell.status || 'blue') as StatusColour]}`}>{cell.text}</span>
+
                     }
                   </td>
                 ))}
