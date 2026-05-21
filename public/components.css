@@ -1188,3 +1188,9 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 
 .author-body { display: flex; flex-direction: column; gap: 0.25rem; }
 .author-bio { margin-top: 0.4rem; }
+
+@media (max-width:640px) {
+  .post-section:not(:first-child) { padding: 0.5rem; }
+  .fshc-head { padding: 0.75rem 0.5rem; }
+  .fshc-body { padding: 0.75rem 0.5rem; }
+}
