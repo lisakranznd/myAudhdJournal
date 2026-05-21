@@ -1177,4 +1177,4 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 }
 
 .author-body { display: flex; flex-direction: column; gap: 1.25rem; }
-.author-bio { margin-top: 1.4rem; }
+.author-bio { margin-top: 0.4rem; }
