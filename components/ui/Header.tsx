@@ -13,8 +13,8 @@ export default function Header() {
           <Image
             src="/logo.png"
             alt="8hrSleep — Sleep for Neurodivergence"
-            height={44}
-            width={220}
+            height={36}
+            width={180}
             style={{ objectFit: 'contain' }}
             priority
           />
