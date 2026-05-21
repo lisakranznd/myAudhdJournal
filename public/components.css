@@ -331,7 +331,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
   transition:opacity 0.15s;
 }
 .nc:hover { opacity:0.92;text-decoration:none; }
-.nc-img { width:3rem;height:3rem;border-radius:var(--r-sm);flex-shrink:0;background:var(--bll);display:flex;align-items:center;justify-content:center;font-size:1.3rem;overflow:hidden;border:0.0625rem solid rgba(147,197,253,.4); position: relative;}
+.nc-img { width:3rem;height:3rem;border-radius:var(--r-sm);flex-shrink:0;background:var(--bll);display:flex;align-items:center;justify-content:center;font-size:1.3rem;overflow:hidden;border:0.0625rem solid rgba(147,197,253,.4); position: relative; }
 .nc-body { flex:1;min-width:0; }
 .nc-title { font-family:var(--f-head);font-size:0.95rem;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:0.2rem; }
 .nc-desc { font-size:1rem;color:var(--gy-md);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
