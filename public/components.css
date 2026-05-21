@@ -1165,7 +1165,7 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 
 .author-card { 
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
   align-items: flex-start;
   padding: 1.5rem;
   background: #fff;
