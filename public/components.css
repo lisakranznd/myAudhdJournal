@@ -782,7 +782,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .fshc-body-rule { height:0.1875rem;margin:-1.5rem -1.75rem 1.25rem;border-radius:0; }
 .fshc-body p { font-size:1rem;color:var(--gy-dk);line-height:1.7;margin-bottom:0.75rem; }
 .fshc-body p:last-child { margin-bottom:0; }
-.fshc-body h3 { font-family:var(--f-head);font-size:1.1rem;color:var(--navy);margin:0.85rem 0 0.4rem; }
+.fshc-body h3 { font-family:var(--f-head);font-size:0.95rem;color:var(--navy);margin:0.85rem 0 0.4rem; }
 /* COLOUR VARIANTS */
 .fshc-head-gold { background:radial-gradient(ellipse 200% 160% at 0% 0%,#FFF8D0,#FFF0A0 20%,#FFE566 38%,#FFD840 52%,#FFE890 65%,#FFF5C8 80%,#FFFAEE);border-color:rgba(180,130,0,.2); }
 .fshc-head-gold .fshc-eyebrow { color:#9A7020; }
