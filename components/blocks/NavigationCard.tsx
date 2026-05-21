@@ -40,7 +40,7 @@ export default function NavigationCard({
       <div className="nc-wrap nc-wrap--placeholder">
         <div className="nc nc--placeholder">
           <div className="nc-img">
-            <span style={{ fontSize: '1.3rem' }}>🔜</span>
+            : <Image src="/icon.png" alt="8hrSleep" fill style={{ objectFit: 'contain', padding: '0.5rem' }} />
           </div>
           <div className="nc-body">
             <div className="nc-title" style={{ opacity: 0.5 }}>Coming Soon</div>
