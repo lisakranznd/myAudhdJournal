@@ -12,7 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="stylesheet" href="/components.css?=v2" />
+        <link rel="stylesheet" href="/components.css?=v3" />
       </head>
       <body>
         <Header />
