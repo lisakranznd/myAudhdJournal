@@ -1,12 +1,7 @@
 import { createHash } from 'crypto'
 import { AUTHOR, gravatarUrl } from '@/lib/author'
 
-const AUTHOR = {
-  name: 'Lisa Kranz',
-  credentials: 'Late Diagnonsed as AuDHD.',
-  bio: 'I spent the first half of my life not knowing that my sleep, my energy, and my nervous system all followed different rules. 8hrsleep.com is the resource I needed and did not have.',
-  email: 'lisa.kranz.nd@gmail.com',
-}
+
 
 export default function AuthorCard() {
   const hash = createHash('md5').update(AUTHOR.email.trim().toLowerCase()).digest('hex')
