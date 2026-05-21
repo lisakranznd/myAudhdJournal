@@ -1204,4 +1204,8 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
     margin-top: 0.75rem;
     padding-left: 0;
   }
-}
+}'
+.nc-wrap--placeholder { opacity: 0.55; }
+.nc--placeholder { cursor: default; pointer-events: none; }
+.nc-eyebrow { font-size: 0.75rem; font-weight: 700; color: var(--gdk); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+.nc-meta { font-size: 0.82rem; color: var(--gy-md); margin-top: 0.25rem; line-height: 1.5; }'
