@@ -144,6 +144,8 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
 
 
       <div className="post-meta-row">
+          <img src={gravatarUrl} alt={AUTHOR.name} width={28} height={28} style={{ borderRadius: '50%' }} />
+
 <span className="post-meta-author">Lisa Kranz</span>
 <span className="post-meta-sep">|</span>
         {post.categoryTitle && (
