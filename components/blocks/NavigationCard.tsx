@@ -18,12 +18,7 @@ interface Props {
   linkedPost?: LinkedPost
 }
 
-export default function NavigationCard({
-  title, slug, tier, label,
-  overrideDescription, metaDescription,
-  featuredImageUrl, linkedPost
-}: Props) {
-
+export default function NavigationCard({ title, slug, tier, label, overrideDescription, metaDescription, featuredImageUrl, linkedPost }: Props) {
   const href = typeof slug === 'string' ? `/blog/${slug}` : `/blog/${slug?.current}`
   const description = overrideDescription || linkedPost?.metaDescription || metaDescription
   const tierLabel: Record<number, string> = { 1: 'Overview Pillar', 2: 'Deep Dive', 3: 'Action Guide' }
@@ -33,14 +28,12 @@ export default function NavigationCard({
     ? (resolvedTier ? tierLabel[resolvedTier] : null)
     : (label && label !== 'Tier 3 — Build This Article' ? label : null)
 
-  const isPlaceholder = !linkedPost && (!title || label === 'Tier 3 — Build This Article')
-
-  if (isPlaceholder) {
+  if (!linkedPost && (!title || label === 'Tier 3 — Build This Article')) {
     return (
       <div className="nc-wrap nc-wrap--placeholder">
         <div className="nc nc--placeholder">
           <div className="nc-img">
-            : <Image src="/icon.png" alt="8hrSleep" fill style={{ objectFit: 'contain', padding: '0.5rem' }} />
+            <span style={{ fontSize: '1.3rem' }}>🔜</span>
           </div>
           <div className="nc-body">
             <div className="nc-title" style={{ opacity: 0.5 }}>Coming Soon</div>
@@ -58,8 +51,8 @@ export default function NavigationCard({
         <div className="nc-img">
           {featuredImageUrl
             ? <Image src={featuredImageUrl} alt={displayTitle} fill style={{ objectFit: 'cover' }} />
-            : <span style={{ fontSize: '1.3rem' }}>📖</span>
-          }
+            : <Image src="/icon.png" alt="8hrSleep" fill style={{ objectFit: 'contain', padding: '0.4rem' }} />
+
         </div>
         <div className="nc-body">
           <div className="nc-title">{displayTitle}</div>
