@@ -1162,3 +1162,15 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .elist-divider { width:0.0625rem;background:var(--gy-br);align-self:stretch; }
 .elist-body { font-size:1rem;color:var(--gy-dk);line-height:1.65; }
 @media (max-width:560px) { .elist-row{grid-template-columns:1fr;gap:0.5rem;} .elist-divider{display:none;} }
+
+.author-card { 
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: #fff;
+  border: 0.125rem solid var(--gold);
+  border-radius: var(--r-lg);
+  margin-top: 2rem;
+  box-shadow: var(--sh-sm);
+}
