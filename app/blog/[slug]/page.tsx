@@ -39,6 +39,8 @@ interface Post {
   categoryTitle?: string
   authorName?: string
   authorCredentials?: string
+  authorBio?: string    
+  authorEmail?: string
   body?: unknown[]
   parentPost?: SlugPost
   relatedPosts?: SlugPost[]
