@@ -760,6 +760,17 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
   border-left:0.0625rem solid;padding-left:1.25rem;
   align-self:stretch;justify-content:center;
 }
+@media (max-width:640px) {
+  .fshc-head { flex-direction: column; }
+  .fshc-right { 
+    text-align: left; 
+    border-left: none; 
+    border-top: 0.0625rem solid rgba(255,255,255,0.2); 
+    padding-top: 0.75rem; 
+    margin-top: 0.75rem;
+    padding-left: 0;
+  }
+}
 .fshc-eyebrow { font-size:0.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.4rem; }
 .fshc-heading { font-family:var(--f-head);font-size:1.6rem;font-weight:700;line-height:1.2;margin-bottom:0.5rem; }
 .fshc-rule { width:5rem;height:0.25rem;border-radius:0.125rem;margin-bottom:0.6rem; }
