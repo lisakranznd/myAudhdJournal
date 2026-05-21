@@ -28,7 +28,7 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
   : cell.status
     ? <span className={`td-pill ${statusClass[cell.status as StatusColour]}`}>{cell.text}</span>
     : cell.text
-}
+
 
                     }
                   </td>
