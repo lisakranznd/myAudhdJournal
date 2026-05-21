@@ -2,9 +2,9 @@ import { createHash } from 'crypto'
 
 const AUTHOR = {
   name: 'Lisa Kranz',
-  credentials: 'Your credentials here',
-  bio: 'Your bio here — one or two sentences about you and why you write about AuDHD sleep.',
-  email: 'your-gravatar-email@example.com',
+  credentials: 'Late Diagnonsed as AuDHD',
+  bio: 'I want to validate the struggle, challenge the stigma, and share the skills that help us not just survive, but build something of our own.',
+  email: 'lisa.kranz.nd@gmail.com',
 }
 
 export default function AuthorCard() {
