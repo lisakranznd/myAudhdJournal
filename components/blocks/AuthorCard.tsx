@@ -2,7 +2,7 @@ import { createHash } from 'crypto'
 
 const AUTHOR = {
   name: 'Lisa Kranz',
-  credentials: 'Late Diagnonsed as AuDHD',
+  credentials: 'Late Diagnonsed as AuDHD.',
   bio: 'I want to validate the struggle, challenge the stigma, and share the skills that help us not just survive, but build something of our own.',
   email: 'lisa.kranz.nd@gmail.com',
 }
