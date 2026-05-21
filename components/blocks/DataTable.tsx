@@ -8,7 +8,7 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
     <div className="dtable-wrap">
       {caption && (
         <div className="dtable-cap">
-<strong style={{ fontFamily: 'var(--f-head)' }}>{caption}</strong>
+<strong style={{ fontFamily: 'var(--f-head)' color: 'var(--sf)' }}>{caption}</strong>
 
           {captionSub && <div className="dtable-cap-sub">{captionSub}</div>}
         </div>
