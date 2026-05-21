@@ -1,6 +1,6 @@
 type StatusColour = 'green' | 'amber' | 'blue' | 'red'
 interface Cell { text: string; status?: StatusColour }
-interface Props { caption?: string; captionSub?: string; headers: string[]; rows: (string | Cell)[][] }
+interface Props { caption?: string; captionSub?: string; headers: string[]; rows: any[] }
 const statusClass: Record<StatusColour, string> = { green: 'tp-green', amber: 'tp-amber', blue: 'tp-blue', red: 'tp-red' }
 
 export default function DataTable({ caption, captionSub, headers, rows }: Props) {
@@ -20,7 +20,7 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
           <tbody>
             {rows.map((row, i) => (
               <tr key={i}>
-                {row.map((cell, j) => (
+                {(row.cells ?? row).map((cell: any, j) => (
                   <td key={j}>
                     {typeof cell === 'string'
                       ? cell
