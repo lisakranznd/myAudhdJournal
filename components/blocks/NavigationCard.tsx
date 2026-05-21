@@ -83,7 +83,7 @@ export default function NavigationCard({
               style={{ objectFit: 'cover' }}
             />
           ) : (
-            <span style={{ fontSize: '1.3rem' }}>📖</span>
+           : <Image src="/icon.png" alt="8hrSleep" fill style={{ objectFit: 'contain', padding: '0.5rem' }} />
           )}
         </div>
         <div className="nc-body">
