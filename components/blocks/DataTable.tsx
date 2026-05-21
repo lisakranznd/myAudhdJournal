@@ -23,7 +23,7 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
               <tr key={i}>
                 {(row.cells ?? row).map((cell: any, j: number) => (
                   <td key={j}>
-                    {typeof cell === 'string'
+{typeof cell === 'string'
   ? cell
   : cell.status
     ? <span className={`td-pill ${statusClass[cell.status as StatusColour]}`}>{cell.text}</span>
