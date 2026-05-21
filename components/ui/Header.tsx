@@ -1,17 +1,22 @@
 'use client'
-
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-
   return (
     <header className="header">
       <div className="header-inner">
         <Link href="/" className="header-logo">
-          <span>8hr</span>
-          <span className="header-logo-accent">Sleep</span>
+          <Image
+            src="/logo.png"
+            alt="8hrSleep — Sleep for Neurodivergence"
+            height={44}
+            width={220}
+            style={{ objectFit: 'contain' }}
+            priority
+          />
         </Link>
         <nav className="header-nav">
           <Link href="/">Home</Link>
