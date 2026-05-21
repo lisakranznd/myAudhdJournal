@@ -1,4 +1,5 @@
 import { createHash } from 'crypto'
+import { AUTHOR, gravatarUrl } from '@/lib/author'
 
 const AUTHOR = {
   name: 'Lisa Kranz',
