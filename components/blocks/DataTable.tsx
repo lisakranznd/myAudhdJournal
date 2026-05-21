@@ -20,7 +20,7 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
           <tbody>
             {rows.map((row, i) => (
               <tr key={i}>
-                {(row.cells ?? row).map((cell: any, j) => (
+                {(row.cells ?? row).map((cell: any, j: number) => (
                   <td key={j}>
                     {typeof cell === 'string'
                       ? cell
@@ -36,3 +36,4 @@ export default function DataTable({ caption, captionSub, headers, rows }: Props)
     </div>
   )
 }
+ 
