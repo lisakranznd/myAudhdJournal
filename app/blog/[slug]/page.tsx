@@ -171,7 +171,7 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
       {post.body && post.body.length > 0 && (
         <PortableTextRenderer value={post.body} />
       )}
-<AuthorCard</>
+<AuthorCard/>
       {post.clinicalReferences && post.clinicalReferences.length > 0 && (
         <section className="post-clinical-references">
           <h2 className="post-section-heading">Clinical References</h2>
