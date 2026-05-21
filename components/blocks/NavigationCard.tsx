@@ -51,7 +51,8 @@ export default function NavigationCard({ title, slug, tier, label, overrideDescr
         <div className="nc-img">
           {featuredImageUrl
             ? <Image src={featuredImageUrl} alt={displayTitle} fill style={{ objectFit: 'cover' }} />
-            : <span style={{ fontSize: '1.3rem' }}>📖</span>}
+            : <Image src="/icon.png" alt="8hrSleep" fill style={{ objectFit: 'contain', padding: '0.4rem' }} />
+
         </div>
         <div className="nc-body">
           <div className="nc-title">{displayTitle}</div>
