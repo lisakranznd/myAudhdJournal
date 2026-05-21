@@ -1,3 +1,18 @@
+export const ALL_POSTS_QUERY = `
+  *[_type == "post"] | order(publishedAt desc) {
+    _id,
+    title,
+    slug,
+    publishedAt,
+    tier,
+    metaDescription,
+    "featuredImageUrl": featuredImage.asset->url,
+    "featuredImageAlt": featuredImage.alt,
+    "categoryTitle": category->title,
+    "authorName": author->name,
+  }
+`
+
 export const POST_BY_SLUG_QUERY = `
   *[_type == "post" && slug.current == $slug][0] {
     _id,
@@ -26,30 +41,6 @@ export const POST_BY_SLUG_QUERY = `
         }
       }
     },
-    parentPost->{ title, slug },
-    relatedPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
-    childPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
-  }
-`
-
-export const POST_BY_SLUG_QUERY = `
-  *[_type == "post" && slug.current == $slug][0] {
-    _id,
-    title,
-    slug,
-    publishedAt,
-    tier,
-    focusKeyword,
-    metaTitle,
-    metaDescription,
-    summary,
-    clinicalReferences,
-    "featuredImageUrl": featuredImage.asset->url,
-    "featuredImageAlt": featuredImage.alt,
-    "categoryTitle": category->title,
-    "authorName": author->name,
-    "authorCredentials": author->credentials,
-    body,
     parentPost->{ title, slug },
     relatedPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
     childPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
