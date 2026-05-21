@@ -3,7 +3,7 @@ import { createHash } from 'crypto'
 const AUTHOR = {
   name: 'Lisa Kranz',
   credentials: 'Late Diagnonsed as AuDHD.',
-  bio: 'I want to validate the struggle, challenge the stigma, and share the skills that help us not just survive, but build something of our own.',
+  bio: 'Late-diagnosed Autistic and ADHDer. I spent the first half of my life not knowing that my sleep, my energy, and my nervous system all followed different rules. 8hrsleep.com is the resource I needed and didn not have.',
   email: 'lisa.kranz.nd@gmail.com',
 }
 
