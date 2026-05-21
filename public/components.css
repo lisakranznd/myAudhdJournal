@@ -1165,7 +1165,7 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 
 .author-card { 
   display: flex;
-  gap: 5rem;
+  gap: 2rem;
   align-items: flex-start;
   padding: 1.5rem;
   background: #fff;
@@ -1173,4 +1173,8 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   border-radius: var(--r-lg);
   margin-top: 2rem;
   box-shadow: var(--sh-sm);
+  
 }
+
+.author-body { display: flex; flex-direction: column; gap: 0.25rem; }
+.author-bio { margin-top: 0.4rem; }
