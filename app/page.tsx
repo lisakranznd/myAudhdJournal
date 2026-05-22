@@ -42,6 +42,14 @@ export default async function HomePage() {
     <>
       <section className="home-hero">
         <span className="home-hero-eyebrow">AuDHD Sleep Science</span>
+        <PostContextTree
+  currentTitle={post.title}
+  currentSlug={post.slug.current}
+  currentTier={post.tier}
+  ctxT1={post.ctxT1}
+  ctxClusterPosts={post.ctxClusterPosts}
+  ctxT2Branches={post.ctxT2Branches}
+/>
         <h1>Sleep that actually works for your neurodivergent brain</h1>
         <p className="home-hero-sub">
           Science-backed strategies for autistic and ADHD adults — written by researchers who understand
