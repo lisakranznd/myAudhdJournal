@@ -1,6 +1,7 @@
 import { client, isSanityConfigured } from '@/lib/sanity.client'
 import { ALL_POSTS_QUERY } from '@/lib/queries'
 import PostCard from '@/components/ui/PostCard'
+import PostContextTree from '@/components/blocks/PostContextTree'
 
 export const revalidate = 60
 
