@@ -12,7 +12,7 @@ export const ALL_POSTS_QUERY = `
     "authorName": author->name,
   }
 `
- 
+
 export const POST_BY_SLUG_QUERY = `
   *[_type == "post" && slug.current == $slug][0] {
     _id,
@@ -44,31 +44,31 @@ export const POST_BY_SLUG_QUERY = `
     parentPost->{ title, slug },
     relatedPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
     childPosts[]->{ title, slug, metaDescription, "featuredImageUrl": featuredImage.asset->url },
+    topicCluster,
+    "ctxT1": *[_type == "post" && tier == 1 && defined(slug.current)][0]{
+      title, slug
+    },
+    "ctxClusterPosts": *[
+      _type == "post" &&
+      topicCluster == ^.topicCluster &&
+      _id != ^._id &&
+      defined(slug.current)
+    ] | order(tier asc) { title, slug, tier },
+    "ctxT2Branches": *[
+      _type == "post" &&
+      tier == 2 &&
+      topicCluster != ^.topicCluster &&
+      defined(slug.current)
+    ][0..1]{
+      title, slug, tier, topicCluster,
+      "firstChild": *[
+        _type == "post" &&
+        tier == 3 &&
+        topicCluster == ^.topicCluster &&
+        defined(slug.current)
+      ][0]{ title, slug, tier }
+    },
   }
-  topicCluster,
-"ctxT1": *[_type == "post" && tier == 1 && defined(slug.current)][0]{
-  title, slug
-},
-"ctxClusterPosts": *[
-  _type == "post" &&
-  topicCluster == ^.topicCluster &&
-  _id != ^._id &&
-  defined(slug.current)
-] | order(tier asc) { title, slug, tier },
-"ctxT2Branches": *[
-  _type == "post" &&
-  tier == 2 &&
-  topicCluster != ^.topicCluster &&
-  defined(slug.current)
-][0..1]{
-  title, slug, tier, topicCluster,
-  "firstChild": *[
-    _type == "post" &&
-    tier == 3 &&
-    topicCluster == ^.topicCluster &&
-    defined(slug.current)
-  ][0]{ title, slug, tier }
-}
 `
 
 export const ALL_SLUGS_QUERY = `
