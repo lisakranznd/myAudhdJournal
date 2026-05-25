@@ -1104,9 +1104,8 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .ctx-current-wrap--leaf {
   flex: 1;
   min-width: 0;
-}
 .ctx-current-inner {
-  background: var(--bl);
+  background: #fff;
   border-radius: calc(var(--r-lg) - 0.175rem);
   padding: 0.65rem 0.85rem;
   display: flex;
