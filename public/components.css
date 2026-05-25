@@ -1365,3 +1365,22 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   .ctx-leaves--row { flex-direction: column; }
   .ctx-leaves--row.ctx-leaves--filled::after { display: none; }
 }
+
+/* ============================================================
+   POST BREADCRUMB — top of post
+   ============================================================ */
+
+.post-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--gy-md);
+  margin-bottom: 0.75rem;
+}
+.post-bc-crumb { display: inline-flex; align-items: center; gap: 0.25rem; }
+.post-bc-sep { color: var(--gy-br); }
+.post-bc-link { color: var(--mid); text-decoration: none; }
+.post-bc-link:hover { text-decoration: underline; color: var(--navy); }
+.post-bc-current { color: var(--navy); font-weight: 600; }
