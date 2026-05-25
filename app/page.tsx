@@ -15,6 +15,17 @@ interface Post {
   featuredImageAlt?: string
   categoryTitle?: string
   authorName?: string
+  topicCluster?: string
+ctxT1?: { title: string; slug: { current: string } }
+ctxClusterPosts?: { title: string; slug: { current: string }; tier?: number | string }[]
+
+  
+ctxT2Branches?: {
+  title: string
+  slug: { current: string }
+  tier?: number | string
+  firstChild?: { title: string; slug: { current: string } }
+}[]
 }
 
 export default async function HomePage() {
