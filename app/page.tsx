@@ -4,7 +4,7 @@ import PostCard from '@/components/ui/PostCard'
 import PostContextTree from '@/components/blocks/PostContextTree'
 
 export const revalidate = 60
-
+ 
 interface Post {
   _id: string
   title: string
@@ -14,32 +14,12 @@ interface Post {
   metaDescription?: string
   featuredImageUrl?: string
   featuredImageAlt?: string
-  
   categoryTitle?: string
   authorName?: string
-  topicCluster?: string
-ctxT1?: { title: string; slug: { current: string } }
-ctxClusterPosts?: { title: string; slug: { current: string }; tier?: number | string }[]
-
-  <PostContextTree
-  currentTitle={post.title}
-  currentSlug={post.slug.current}
-  currentTier={post.tier}
-  ctxT1={post.ctxT1}
-  ctxClusterPosts={post.ctxClusterPosts}
-  ctxT2Branches={post.ctxT2Branches}
-/>
-ctxT2Branches?: {
-  title: string
-  slug: { current: string }
-  tier?: number | string
-  firstChild?: { title: string; slug: { current: string } }
-}[]
 }
-
+ 
 export default async function HomePage() {
   let posts: Post[] = []
-
   if (isSanityConfigured) {
     try {
       posts = await client.fetch(ALL_POSTS_QUERY)
@@ -47,7 +27,6 @@ export default async function HomePage() {
       posts = []
     }
   }
-
   return (
     <>
       <section className="home-hero">
@@ -58,7 +37,6 @@ export default async function HomePage() {
           how your nervous system actually works.
         </p>
       </section>
-
       <section className="home-grid-section">
         <h2 className="home-section-title">Latest Articles</h2>
         {posts.length > 0 ? (
@@ -76,3 +54,4 @@ export default async function HomePage() {
     </>
   )
 }
+ 
