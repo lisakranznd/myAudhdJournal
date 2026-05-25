@@ -1384,3 +1384,24 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .post-bc-link { color: var(--mid); text-decoration: none; }
 .post-bc-link:hover { text-decoration: underline; color: var(--navy); }
 .post-bc-current { color: var(--navy); font-weight: 600; }
+
+/* You are here — gold border (navigation card style) */
+.ctx-branch-card--current {
+  border: 0.125rem solid var(--gold);
+  background: var(--glt);
+  cursor: default;
+  pointer-events: none;
+}
+
+.ctx-leaf--current {
+  border: 0.125rem solid var(--gold);
+  background: var(--glt);
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Action Guide badge on leaf cards */
+.ctx-leaf .ctx-badge {
+  align-self: flex-start;
+  margin-bottom: 0.15rem;
+}
