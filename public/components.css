@@ -1431,3 +1431,232 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   margin-bottom: 0.15rem;
 }
 
+/* ============================================================
+   SITE TREE MAP — blog page topic explorer
+   ============================================================ */
+
+.stm-wrap {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 0.0625rem solid var(--gy-br);
+}
+
+.stm-heading {
+  font-family: var(--f-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.stm-sub {
+  font-size: 0.9rem;
+  color: var(--gy-md);
+  margin-bottom: 1.75rem;
+}
+
+/* Description hover panel */
+.stm-desc-panel {
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bll);
+  border: 0.0625rem solid var(--bb);
+  border-radius: var(--r-md);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.stm-desc-panel--visible { opacity: 1; }
+.stm-desc-title {
+  font-family: var(--f-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.stm-desc-text {
+  font-size: 0.82rem;
+  color: var(--gy-dk);
+  line-height: 1.5;
+}
+
+/* ── Tree ── */
+.stm-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* T1 row */
+.stm-t1-row {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 1.5rem;
+  position: relative;
+}
+.stm-t1-row::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8rem;
+  width: 0.125rem;
+  height: 1.5rem;
+  background: var(--gold);
+}
+
+.stm-t1-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--glt);
+  border: 0.125rem solid var(--gold);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  max-width: 480px;
+  transition: box-shadow 0.15s;
+}
+.stm-t1-node:hover { box-shadow: var(--sh-sm); text-decoration: none; }
+
+/* Branches container */
+.stm-branches {
+  display: flex;
+  flex-direction: column;
+  border-left: 0.125rem solid var(--gold);
+  margin-left: 8rem;
+  padding-left: 0;
+  gap: 0;
+}
+
+/* Each T2+T3 row */
+.stm-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 0 0.75rem 0;
+  position: relative;
+}
+
+/* Horizontal connector from vertical bar to T2 node */
+.stm-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.5rem;
+  height: 0.125rem;
+  background: var(--gold);
+  transform: translateY(-50%);
+}
+
+/* T2 node */
+.stm-t2-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--gy-lt);
+  border: 0.0625rem solid var(--gy-br);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  width: 240px;
+  flex-shrink: 0;
+  margin-left: 1.5rem;
+  transition: box-shadow 0.15s;
+}
+.stm-t2-node:hover {
+  background: var(--bll);
+  border-color: var(--bb);
+  box-shadow: var(--sh-sm);
+  text-decoration: none;
+}
+
+/* T3 leaves container */
+.stm-leaves {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+  position: relative;
+  padding-left: 1rem;
+}
+
+/* Horizontal bar connecting T3 leaves */
+.stm-leaves::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.1rem;
+  width: 1rem;
+  height: 0.125rem;
+  background: var(--gold);
+}
+
+/* T3 node */
+.stm-t3-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--tl-lt);
+  border: 0.0625rem solid var(--tl-br);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  max-width: 200px;
+  transition: box-shadow 0.15s;
+}
+.stm-t3-node:hover { box-shadow: var(--sh-sm); text-decoration: none; }
+.stm-t3-node--pending {
+  background: var(--gy-lt);
+  border-style: dashed;
+  cursor: default;
+  pointer-events: none;
+}
+
+.stm-pending {
+  font-size: 0.72rem;
+  color: var(--gy-md);
+  font-style: italic;
+}
+
+/* Node title */
+.stm-node-title {
+  font-family: var(--f-head);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tier badges */
+.stm-badge {
+  display: inline-flex;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.07rem 0.4rem;
+  border-radius: var(--r-pill);
+  align-self: flex-start;
+  margin-bottom: 0.1rem;
+}
+.stm-badge--1 { background: linear-gradient(135deg, var(--gold), var(--gdk)); color: #fff; }
+.stm-badge--2 { background: var(--bl); color: var(--dark); border: 0.0625rem solid var(--bb); }
+.stm-badge--3 { background: var(--tl-lt); color: var(--tl); border: 0.0625rem solid var(--tl-br); }
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .stm-t1-row::after { left: 1rem; }
+  .stm-branches { margin-left: 1rem; }
+  .stm-leaves { flex-direction: column; }
+  .stm-t2-node { width: 100%; }
+  .stm-t3-node { max-width: 100%; }
+}
