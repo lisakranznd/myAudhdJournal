@@ -50,10 +50,11 @@ function CurrentCard({ title, tier }: { title: string; tier?: number | string })
   )
 }
 
-function LeafCard({ post, isCurrent }: { post: Post; isCurrent?: boolean }) {
+function LeafCard({ post, isCurrent, tier }: { post: Post; isCurrent?: boolean; tier?: number | string }) {
   if (isCurrent) {
     return (
       <div className="ctx-leaf ctx-leaf--current">
+        <TierBadge tier={tier || '3'} />
         <span className="ctx-leaf-title">{post.title}</span>
         <span className="ctx-here">You are here</span>
       </div>
@@ -61,6 +62,7 @@ function LeafCard({ post, isCurrent }: { post: Post; isCurrent?: boolean }) {
   }
   return (
     <Link href={`/blog/${post.slug?.current}`} className="ctx-leaf ctx-leaf--link">
+      <TierBadge tier={tier || '3'} />
       <span className="ctx-leaf-title">{post.title}</span>
     </Link>
   )
@@ -110,7 +112,7 @@ export default function PostContextTree({
                 <BranchCard post={branchLeft} tier="2" />
                 {branchLeft.firstChild && (
                   <div className="ctx-leaves ctx-leaves--filled">
-                    <LeafCard post={branchLeft.firstChild} />
+                    <LeafCard post={branchLeft.firstChild} tier="3" />
                   </div>
                 )}
               </>
@@ -128,11 +130,13 @@ export default function PostContextTree({
                         <LeafCard
                           key={i}
                           post={sib}
+                          tier="3"
                           isCurrent={sib.slug?.current === currentSlug}
                         />
                       ))
                     : <LeafCard
                         post={{ title: currentTitle, slug: { current: currentSlug } }}
+                        tier="3"
                         isCurrent
                       />
                   }
@@ -140,6 +144,7 @@ export default function PostContextTree({
                    !clusterT3s.find(s => s.slug?.current === currentSlug) && (
                     <LeafCard
                       post={{ title: currentTitle, slug: { current: currentSlug } }}
+                      tier="3"
                       isCurrent
                     />
                   )}
@@ -151,7 +156,7 @@ export default function PostContextTree({
                 {clusterT3s.length > 0 && (
                   <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
                     {clusterT3s.map((child, i) => (
-                      <LeafCard key={i} post={child} />
+                      <LeafCard key={i} post={child} tier="3" />
                     ))}
                   </div>
                 )}
@@ -166,7 +171,7 @@ export default function PostContextTree({
                 <BranchCard post={branchRight} tier="2" />
                 {branchRight.firstChild && (
                   <div className="ctx-leaves ctx-leaves--filled">
-                    <LeafCard post={branchRight.firstChild} />
+                    <LeafCard post={branchRight.firstChild} tier="3" />
                   </div>
                 )}
               </>
