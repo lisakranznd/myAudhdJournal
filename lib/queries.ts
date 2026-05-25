@@ -70,6 +70,17 @@ export const POST_BY_SLUG_QUERY = `
     },
   }
 `
+export const SITE_TREE_QUERY = `
+  *[_type == "post" && defined(slug.current) && defined(topicCluster)]
+  | order(tier asc, publishedAt asc) {
+    _id,
+    title,
+    slug,
+    tier,
+    topicCluster,
+    metaDescription,
+  }
+`
 
 export const ALL_SLUGS_QUERY = `
   *[_type == "post" && defined(slug.current)] { "slug": slug.current }
