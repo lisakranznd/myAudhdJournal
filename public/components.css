@@ -1104,6 +1104,9 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   flex-direction: column;
   align-items: center;
 }
+.ctx-wrap {
+  margin-top: 6rem;
+}
 
 /* ── T1 row — full width header ── */
 .ctx-t1-row {
