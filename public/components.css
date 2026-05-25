@@ -1660,3 +1660,38 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   .stm-t2-node { width: 100%; }
   .stm-t3-node { max-width: 100%; }
 } 
+  /* Remove the fixed description panel */
+.stm-desc-panel { display: none; }
+
+/* Tooltip on hover instead */
+.stm-t1-node,
+.stm-t2-node,
+.stm-t3-node {
+  position: relative;
+}
+.stm-t1-node::after,
+.stm-t2-node::after,
+.stm-t3-node::after {
+  content: attr(data-desc);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--r-sm);
+  width: 220px;
+  white-space: normal;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.stm-t1-node:hover::after,
+.stm-t2-node:hover::after,
+.stm-t3-node:hover::after {
+  opacity: 1;
+}
