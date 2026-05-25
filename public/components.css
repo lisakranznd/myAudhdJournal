@@ -1095,23 +1095,8 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   box-shadow: var(--sh-sm);
 }
 
-/* ── Breadcrumb ── */
-.ctx-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.8rem;
-  color: var(--gy-md);
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 0.0625rem solid var(--gy-br);
-}
-.ctx-crumb { display: inline-flex; align-items: center; gap: 0.25rem; }
-.ctx-sep { color: var(--gy-br); }
-.ctx-crumb-link { color: var(--mid); text-decoration: none; }
-.ctx-crumb-link:hover { text-decoration: underline; }
-.ctx-crumb-current { color: var(--navy); font-weight: 600; }
+/* ── Breadcrumb — hidden (tree diagram provides context) ── */
+.ctx-breadcrumb { display: none; }
 
 /* ── Diagram wrapper ── */
 .ctx-diagram {
@@ -1146,22 +1131,23 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.6rem 1.5rem;
+  padding: 0.75rem 1.75rem;
   background: var(--glt);
   border: 0.125rem solid var(--gold);
   border-radius: var(--r-md);
   text-decoration: none;
-  max-width: 420px;
+  max-width: 440px;
   text-align: center;
   transition: box-shadow 0.15s;
 }
 .ctx-t1-card:hover { box-shadow: var(--sh-sm); text-decoration: none; }
+.ctx-t1-card .ctx-badge { align-self: center; }
 
 /* ── 3-column branch grid ── */
 .ctx-branches {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.75rem;
+  gap: 2rem;
   width: 100%;
   position: relative;
 }
@@ -1217,15 +1203,25 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 }
 .ctx-branch-card:hover { box-shadow: var(--sh-sm); text-decoration: none; }
 
-/* Current article — gold border */
+/* Side branch cards — explicitly grey */
+.ctx-branch--side .ctx-branch-card {
+  background: var(--gy-lt);
+  border-color: var(--gy-br);
+  opacity: 0.85;
+}
+.ctx-branch--side .ctx-branch-card:hover { opacity: 1; }
+
+/* Current article — blue border highlight */
 .ctx-branch-card--current {
-  border: 0.125rem solid var(--gold);
-  background: var(--glt);
+  border: 0.125rem solid var(--bb);
+  background: var(--bll);
   cursor: default;
   pointer-events: none;
 }
-.ctx-branch-card--t2.ctx-branch-card--current { border-color: var(--bb); background: var(--bll); }
-.ctx-branch-card--t3.ctx-branch-card--current { border-color: var(--tl-br); background: var(--tl-lt); }
+.ctx-branch-card--t3.ctx-branch-card--current {
+  border-color: var(--tl-br);
+  background: var(--tl-lt);
+}
 
 /* ── Leaves area ── */
 .ctx-leaves {
@@ -1235,7 +1231,6 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   position: relative;
 }
 
-/* Only draw connector when leaves exist */
 .ctx-leaves--filled {
   padding-top: 1.5rem;
 }
@@ -1263,14 +1258,26 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 .ctx-leaves--row.ctx-leaves--filled::after {
   content: '';
   position: absolute;
-  top: 1.5rem; /* sits right at the top of the cards */
+  top: 1.5rem;
   left: 10%;
   right: 10%;
   height: 0.125rem;
   background: var(--gold);
 }
 
-/* ── Leaf cards (T3) ── */
+/* ── Side branch leaves — grey ── */
+.ctx-branch--side .ctx-leaf--link {
+  background: var(--gy-lt);
+  border: 0.0625rem solid var(--gy-br);
+}
+
+/* ── Center branch leaves — teal (action guides) ── */
+.ctx-branch--center .ctx-leaf--link {
+  background: var(--tl-lt);
+  border: 0.0625rem solid var(--tl-br);
+}
+
+/* ── Leaf cards ── */
 .ctx-leaf {
   display: flex;
   flex-direction: column;
@@ -1283,10 +1290,6 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   transition: box-shadow 0.15s;
   flex: 1;
   min-width: 0;
-}
-.ctx-leaf--link {
-  background: var(--tl-lt);
-  border: 0.0625rem solid var(--tl-br);
 }
 .ctx-leaf--link:hover { box-shadow: var(--sh-sm); text-decoration: none; }
 .ctx-leaf--current {
@@ -1321,13 +1324,20 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 
 /* ── You are here ── */
 .ctx-here {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gdk);
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
+  text-align: center;
+  width: 100%;
 }
+.ctx-here::before { content: '📍'; font-size: 0.7rem; }
 
 /* ── Tier badges ── */
 .ctx-badge {
@@ -1347,7 +1357,7 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
 
 /* ── Mobile: hide side branches, stack center ── */
 @media (max-width: 640px) {
-  .ctx-branches { grid-template-columns: 1fr; }
+  .ctx-branches { grid-template-columns: 1fr; gap: 0; }
   .ctx-branches::before { display: none; }
   .ctx-branch--side { display: none; }
   .ctx-branch--filled::before { display: none; }
