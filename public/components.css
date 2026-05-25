@@ -182,7 +182,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .post-tier-badge { display:inline-block;padding:0.3rem 0.9rem;border-radius:var(--r-pill);font-size:0.85rem;font-weight:700;margin-bottom:1rem; }
 .post-tier-badge--1 { background:linear-gradient(135deg,var(--gold),var(--gdk));color:#fff; }
 .post-tier-badge--2 { background:var(--bl);color:var(--dark);border:0.0625rem solid var(--bb); }
-.post-tier-badge--3 { background:var(--gy-lt);color:var(--gy-dk);border:0.0625rem solid var(--gy-br); }
+.post-tier-badge--3 { background:var(--tl-lt);color:var(--tl);border:0.0625rem solid var(--tl-br); }
 .post-title { font-size:clamp(1.75rem,3.5vw,2.5rem);color:var(--navy);margin-bottom:1.5rem;line-height:1.2; }
 .post-featured-image { width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;position:relative;background:var(--glt); }
 .post-featured-fallback { width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--glt),var(--bll));font-family:var(--f-head);font-size:1.5rem;font-weight:700;color:var(--gdk); }
@@ -245,7 +245,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
 .postcard-tier { padding:0.15rem 0.6rem;border-radius:var(--r-pill);font-size:0.7rem;font-weight:700; }
 .postcard-tier--1 { background:linear-gradient(135deg,var(--gold),var(--gdk));color:#fff; }
 .postcard-tier--2 { background:var(--bl);color:var(--dark);border:0.0625rem solid var(--bb); }
-.postcard-tier--3 { background:var(--gy-lt);color:var(--gy-dk);border:0.0625rem solid var(--gy-br); }
+.postcard-tier--3 { background:var(--tl-lt);color:var(--tl);border:0.0625rem solid var(--tl-br); }
 .postcard-category { font-size:0.78rem;color:var(--gy-md);font-weight:600;text-transform:uppercase;letter-spacing:0.04em; }
 .postcard-title { font-family:var(--f-head);font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
 .postcard-desc { font-size:0.875rem;color:var(--gy-md);line-height:1.55;flex:1;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
