@@ -1,6 +1,7 @@
 import { client, isSanityConfigured } from '@/lib/sanity.client'
 import { ALL_POSTS_QUERY } from '@/lib/queries'
 import PostCard from '@/components/ui/PostCard'
+import PostContextTree from '@/components/blocks/PostContextTree'
 
 export const revalidate = 60
 
@@ -13,13 +14,21 @@ interface Post {
   metaDescription?: string
   featuredImageUrl?: string
   featuredImageAlt?: string
+  
   categoryTitle?: string
   authorName?: string
   topicCluster?: string
 ctxT1?: { title: string; slug: { current: string } }
 ctxClusterPosts?: { title: string; slug: { current: string }; tier?: number | string }[]
 
-  
+  <PostContextTree
+  currentTitle={post.title}
+  currentSlug={post.slug.current}
+  currentTier={post.tier}
+  ctxT1={post.ctxT1}
+  ctxClusterPosts={post.ctxClusterPosts}
+  ctxT2Branches={post.ctxT2Branches}
+/>
 ctxT2Branches?: {
   title: string
   slug: { current: string }
