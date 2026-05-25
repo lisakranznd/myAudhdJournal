@@ -40,23 +40,30 @@ function BranchCard({ post, tier }: { post: Post; tier?: number | string }) {
 }
 
 function CurrentCard({ title, tier }: { title: string; tier?: number | string }) {
-  const t = String(tier || '2')
   return (
-    <div className={`ctx-branch-card ctx-branch-card--current ctx-branch-card--t${t}`}>
-      <TierBadge tier={tier} />
-      <span className="ctx-card-title">{title}</span>
-      <span className="ctx-here">You are here</span>
+    <div className="ctx-current-wrap">
+      <div className="ctx-current-inner">
+        <TierBadge tier={tier} />
+        <span className="ctx-card-title">{title}</span>
+        <span className="ctx-here">You are here</span>
+      </div>
     </div>
   )
 }
 
-function LeafCard({ post, isCurrent, tier }: { post: Post; isCurrent?: boolean; tier?: number | string }) {
+function LeafCard({ post, isCurrent, tier }: {
+  post: Post
+  isCurrent?: boolean
+  tier?: number | string
+}) {
   if (isCurrent) {
     return (
-      <div className="ctx-leaf ctx-leaf--current">
-        <TierBadge tier={tier || '3'} />
-        <span className="ctx-leaf-title">{post.title}</span>
-        <span className="ctx-here">You are here</span>
+      <div className="ctx-current-wrap ctx-current-wrap--leaf">
+        <div className="ctx-current-inner">
+          <TierBadge tier={tier || '3'} />
+          <span className="ctx-leaf-title">{post.title}</span>
+          <span className="ctx-here">You are here</span>
+        </div>
       </div>
     )
   }
