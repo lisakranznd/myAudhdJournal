@@ -1,29 +1,9 @@
-import { notFound } from 'next/navigation'
-import Image from 'next/image'
-import type { Metadata } from 'next'
 import { client, isSanityConfigured } from '@/lib/sanity.client'
-import { POST_BY_SLUG_QUERY, ALL_SLUGS_QUERY } from '@/lib/queries'
-import PortableTextRenderer from '@/components/blocks/PortableTextRenderer'
-import AuthorCard from '@/components/blocks/AuthorCard'
-import PostBreadcrumb from '@/components/blocks/PostBreadcrumb'
-import PostContextTree from '@/components/blocks/PostContextTree'
-import { gravatarUrl, AUTHOR } from '@/lib/author'
+import { ALL_POSTS_QUERY, SITE_TREE_QUERY } from '@/lib/queries'
+import PostCard from '@/components/ui/PostCard'
+import SiteTreeMap from '@/components/blocks/SiteTreeMap'
 
 export const revalidate = 60
-export const dynamicParams = true
-
-interface SlugPost {
-  title: string
-  slug: { current: string }
-  metaDescription?: string
-  featuredImageUrl?: string
-}
-
-interface ClinicalReference {
-  url: string
-  title: string
-  summary?: string
-}
 
 interface Post {
   _id: string
@@ -31,199 +11,67 @@ interface Post {
   slug: { current: string }
   publishedAt?: string
   tier?: number | string
-  metaTitle?: string
   metaDescription?: string
-  summary?: string
-  clinicalReferences?: ClinicalReference[]
   featuredImageUrl?: string
   featuredImageAlt?: string
   categoryTitle?: string
   authorName?: string
-  authorCredentials?: string
-  body?: unknown[]
-  parentPost?: SlugPost
-  relatedPosts?: SlugPost[]
-  childPosts?: {
-    title: string
-    slug: { current: string }
-    metaDescription?: string
-    featuredImageUrl?: string
-  }[]
+}
+
+interface TreePost {
+  _id: string
+  title: string
+  slug: { current: string }
+  tier?: number | string
   topicCluster?: string
-  ctxT1?: { title: string; slug: { current: string } }
-  ctxClusterPosts?: { title: string; slug: { current: string }; tier?: number | string }[]
-  ctxT2Branches?: {
-    title: string
-    slug: { current: string }
-    tier?: number | string
-    firstChild?: { title: string; slug: { current: string } }
-  }[]
+  metaDescription?: string
 }
 
-export async function generateStaticParams() {
-  if (!isSanityConfigured) return []
-  try {
-    const slugs: { slug: string }[] = await client.fetch(ALL_SLUGS_QUERY)
-    return slugs
-      .filter((s) => s.slug && typeof s.slug === 'string')
-      .map((s) => ({ slug: s.slug }))
-  } catch {
-    return []
-  }
-}
+export default async function BlogPage() {
+  let posts: Post[] = []
+  let treePosts: TreePost[] = []
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string }
-}): Promise<Metadata> {
-  if (!isSanityConfigured) return {}
-  try {
-    const post: Post = await client.fetch(POST_BY_SLUG_QUERY, { slug: params.slug })
-    if (!post) return {}
-    return {
-      title: post.metaTitle || post.title,
-      description: post.metaDescription,
+  if (isSanityConfigured) {
+    try {
+      [posts, treePosts] = await Promise.all([
+        client.fetch(ALL_POSTS_QUERY),
+        client.fetch(SITE_TREE_QUERY),
+      ])
+    } catch {
+      posts = []
+      treePosts = []
     }
-  } catch {
-    return {}
   }
-}
-
-function formatDate(dateStr?: string) {
-  if (!dateStr) return ''
-  return new Date(dateStr).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  if (!isSanityConfigured) notFound()
-
-  let post: Post | null = null
-  try {
-    post = await client.fetch(POST_BY_SLUG_QUERY, { slug: params.slug })
-  } catch {
-    post = null
-  }
-
-  if (!post) notFound()
-
-  const tier = post.tier ? String(post.tier) : '1'
-  const tierLabels: Record<string, string> = {
-    '1': 'Overview Pillar',
-    '2': 'Deep Dive',
-    '3': 'Action Guide',
-  }
-  const tierLabel = tierLabels[tier] || `Tier ${tier}`
 
   return (
-    <article className="post-layout">
+    <>
+      <section className="home-hero">
+        <span className="home-hero-eyebrow">AuDHD Sleep Science</span>
+        <h1>Sleep that actually works for your neurodivergent brain</h1>
+        <p className="home-hero-sub">
+          Science-backed strategies for autistic and ADHD adults — written by someone who understands
+          how your nervous system actually works.
+        </p>
+      </section>
 
-      {/* ── Breadcrumb — top of post ── */}
-      <PostBreadcrumb
-        currentTitle={post.title}
-        currentTier={post.tier}
-        ctxT1={post.ctxT1}
-        ctxClusterPosts={post.ctxClusterPosts}
-      />
-
-      {/* ── Tier badge + title ── */}
-      <span className={`post-tier-badge post-tier-badge--${tier}`}>
-        {tierLabel}
-      </span>
-
-      <h1 className="post-title">{post.title}</h1>
-
-      {/* ── Featured image ── */}
-      <div className="post-featured-image">
-        {post.featuredImageUrl ? (
-          <Image
-            src={post.featuredImageUrl}
-            alt={post.featuredImageAlt || post.title}
-            fill
-            style={{ objectFit: 'cover' }}
-            priority
-            sizes="(max-width: 780px) 100vw, 780px"
-          />
-        ) : (
-          <div className="post-featured-fallback">8hr Sleep</div>
-        )}
-      </div>
-
-      {/* ── Meta row ── */}
-      <div className="post-meta-row">
-        <img
-          src={gravatarUrl}
-          alt={AUTHOR.name}
-          width={28}
-          height={28}
-          style={{ borderRadius: '50%' }}
-        />
-        <span className="post-meta-author">Lisa Kranz</span>
-        <span className="post-meta-sep">|</span>
-        {post.categoryTitle && (
-          <>
-            <span className="post-meta-category">{post.categoryTitle}</span>
-            <span className="post-meta-sep">|</span>
-          </>
-        )}
-        {post.publishedAt && (
-          <span className="post-meta-date">{formatDate(post.publishedAt)}</span>
-        )}
-      </div>
-
-      {/* ── Summary ── */}
-      {post.summary && (
-        <div className="post-summary">
-          <p>{post.summary}</p>
-        </div>
-      )}
-
-      {/* ── Body ── */}
-      {post.body && post.body.length > 0 && (
-        <PortableTextRenderer value={post.body} />
-      )}
-
-      {/* ── Author card ── */}
-      <AuthorCard />
-
-      {/* ── Clinical references ── */}
-      {post.clinicalReferences && post.clinicalReferences.length > 0 && (
-        <section className="post-clinical-references">
-          <h2 className="post-section-heading">Clinical References</h2>
-          <ol className="clinical-ref-list">
-            {post.clinicalReferences.map((ref, i) => (
-              <li key={i} className="clinical-ref-item">
-                <a
-                  href={ref.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clinical-ref-link"
-                >
-                  {ref.title}
-                </a>
-                {ref.summary && (
-                  <span className="clinical-ref-summary">{ref.summary}</span>
-                )}
-              </li>
+      <section className="home-grid-section">
+        <h2 className="home-section-title">Latest Articles</h2>
+        {posts.length > 0 ? (
+          <div className="home-grid">
+            {posts.map((post) => (
+              <PostCard key={post._id} post={post} />
             ))}
-          </ol>
-        </section>
-      )}
+          </div>
+        ) : (
+          <div className="home-empty">
+            <p>No posts yet.</p>
+          </div>
+        )}
+      </section>
 
-      {/* ── Context tree — bottom of post ── */}
-      <PostContextTree
-        currentTitle={post.title}
-        currentSlug={post.slug.current}
-        currentTier={post.tier}
-        ctxT1={post.ctxT1}
-        ctxClusterPosts={post.ctxClusterPosts}
-        ctxT2Branches={post.ctxT2Branches}
-      />
-
-    </article>
+      <section className="home-grid-section">
+        <SiteTreeMap posts={treePosts} />
+      </section>
+    </>
   )
 }
