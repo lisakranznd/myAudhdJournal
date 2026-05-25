@@ -7,6 +7,7 @@ import PortableTextRenderer from '@/components/blocks/PortableTextRenderer'
 import NavigationCard from '@/components/blocks/NavigationCard'
 import TopicNavigationGrid from '@/components/blocks/TopicNavigationGrid'
 import AuthorCard from '@/components/blocks/AuthorCard'
+import PostContextTree from '@/components/blocks/PostContextTree'
 import { gravatarUrl, AUTHOR } from '@/lib/author'
 
 export const revalidate = 60
@@ -40,7 +41,6 @@ interface Post {
   categoryTitle?: string
   authorName?: string
   authorCredentials?: string
-  
   body?: unknown[]
   parentPost?: SlugPost
   relatedPosts?: SlugPost[]
@@ -49,6 +49,15 @@ interface Post {
     slug: { current: string }
     metaDescription?: string
     featuredImageUrl?: string
+  }[]
+  topicCluster?: string
+  ctxT1?: { title: string; slug: { current: string } }
+  ctxClusterPosts?: { title: string; slug: { current: string }; tier?: number | string }[]
+  ctxT2Branches?: {
+    title: string
+    slug: { current: string }
+    tier?: number | string
+    firstChild?: { title: string; slug: { current: string } }
   }[]
 }
 
@@ -103,13 +112,14 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
   if (!post) notFound()
 
-const tier = post.tier ? String(post.tier) : '1'
-const tierLabels: Record<string, string> = {
-  '1': 'Overview Pillar',
-  '2': 'Deep Dive',
-  '3': 'Action Guide',
-}
-const tierLabel = tierLabels[tier] || `Tier ${tier}`
+  const tier = post.tier ? String(post.tier) : '1'
+  const tierLabels: Record<string, string> = {
+    '1': 'Overview Pillar',
+    '2': 'Deep Dive',
+    '3': 'Action Guide',
+  }
+  const tierLabel = tierLabels[tier] || `Tier ${tier}`
+
   const childNavItems =
     post.childPosts?.map((child) => ({
       icon: '📖',
@@ -120,10 +130,18 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
   return (
     <article className="post-layout">
 
-     <span className={`post-tier-badge post-tier-badge--${tier}`}>
-  {tierLabel}
-</span>
+      <PostContextTree
+        currentTitle={post.title}
+        currentSlug={post.slug.current}
+        currentTier={post.tier}
+        ctxT1={post.ctxT1}
+        ctxClusterPosts={post.ctxClusterPosts}
+        ctxT2Branches={post.ctxT2Branches}
+      />
 
+      <span className={`post-tier-badge post-tier-badge--${tier}`}>
+        {tierLabel}
+      </span>
 
       <h1 className="post-title">{post.title}</h1>
 
@@ -142,12 +160,16 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
         )}
       </div>
 
-
       <div className="post-meta-row">
-          <img src={gravatarUrl} alt={AUTHOR.name} width={28} height={28} style={{ borderRadius: '50%' }} />
-
-<span className="post-meta-author">Lisa Kranz</span>
-<span className="post-meta-sep">|</span>
+        <img
+          src={gravatarUrl}
+          alt={AUTHOR.name}
+          width={28}
+          height={28}
+          style={{ borderRadius: '50%' }}
+        />
+        <span className="post-meta-author">Lisa Kranz</span>
+        <span className="post-meta-sep">|</span>
         {post.categoryTitle && (
           <>
             <span className="post-meta-category">{post.categoryTitle}</span>
@@ -168,7 +190,9 @@ const tierLabel = tierLabels[tier] || `Tier ${tier}`
       {post.body && post.body.length > 0 && (
         <PortableTextRenderer value={post.body} />
       )}
-<AuthorCard/>
+
+      <AuthorCard />
+
       {post.clinicalReferences && post.clinicalReferences.length > 0 && (
         <section className="post-clinical-references">
           <h2 className="post-section-heading">Clinical References</h2>
