@@ -4,9 +4,8 @@ import type { Metadata } from 'next'
 import { client, isSanityConfigured } from '@/lib/sanity.client'
 import { POST_BY_SLUG_QUERY, ALL_SLUGS_QUERY } from '@/lib/queries'
 import PortableTextRenderer from '@/components/blocks/PortableTextRenderer'
-import NavigationCard from '@/components/blocks/NavigationCard'
-import TopicNavigationGrid from '@/components/blocks/TopicNavigationGrid'
 import AuthorCard from '@/components/blocks/AuthorCard'
+import PostBreadcrumb from '@/components/blocks/PostBreadcrumb'
 import PostContextTree from '@/components/blocks/PostContextTree'
 import { gravatarUrl, AUTHOR } from '@/lib/author'
 
@@ -120,31 +119,25 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   }
   const tierLabel = tierLabels[tier] || `Tier ${tier}`
 
-  const childNavItems =
-    post.childPosts?.map((child) => ({
-      icon: '📖',
-      label: child.title,
-      slug: child.slug?.current,
-    })) ?? []
-
   return (
     <article className="post-layout">
 
-      <PostContextTree
+      {/* ── Breadcrumb — top of post ── */}
+      <PostBreadcrumb
         currentTitle={post.title}
-        currentSlug={post.slug.current}
         currentTier={post.tier}
         ctxT1={post.ctxT1}
         ctxClusterPosts={post.ctxClusterPosts}
-        ctxT2Branches={post.ctxT2Branches}
       />
 
+      {/* ── Tier badge + title ── */}
       <span className={`post-tier-badge post-tier-badge--${tier}`}>
         {tierLabel}
       </span>
 
       <h1 className="post-title">{post.title}</h1>
 
+      {/* ── Featured image ── */}
       <div className="post-featured-image">
         {post.featuredImageUrl ? (
           <Image
@@ -160,6 +153,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         )}
       </div>
 
+      {/* ── Meta row ── */}
       <div className="post-meta-row">
         <img
           src={gravatarUrl}
@@ -181,18 +175,22 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         )}
       </div>
 
+      {/* ── Summary ── */}
       {post.summary && (
         <div className="post-summary">
           <p>{post.summary}</p>
         </div>
       )}
 
+      {/* ── Body ── */}
       {post.body && post.body.length > 0 && (
         <PortableTextRenderer value={post.body} />
       )}
 
+      {/* ── Author card ── */}
       <AuthorCard />
 
+      {/* ── Clinical references ── */}
       {post.clinicalReferences && post.clinicalReferences.length > 0 && (
         <section className="post-clinical-references">
           <h2 className="post-section-heading">Clinical References</h2>
@@ -216,42 +214,15 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </section>
       )}
 
-      {childNavItems.length > 0 && (
-        <section>
-          <h2 className="post-section-heading">In this series</h2>
-          <TopicNavigationGrid items={childNavItems} />
-        </section>
-      )}
-
-      {post.relatedPosts && post.relatedPosts.length > 0 && (
-        <section>
-          <h2 className="post-section-heading">Related articles</h2>
-          <div className="post-related-grid">
-            {post.relatedPosts.map((related, i) => (
-              <NavigationCard
-                key={i}
-                title={related.title}
-                slug={related.slug}
-                metaDescription={related.metaDescription}
-                featuredImageUrl={related.featuredImageUrl}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {post.parentPost && (
-        <section>
-          <h2 className="post-section-heading">Part of</h2>
-          <NavigationCard
-            title={post.parentPost.title}
-            slug={post.parentPost.slug}
-            metaDescription={post.parentPost.metaDescription}
-            featuredImageUrl={post.parentPost.featuredImageUrl}
-            label="Back to overview"
-          />
-        </section>
-      )}
+      {/* ── Context tree — bottom of post ── */}
+      <PostContextTree
+        currentTitle={post.title}
+        currentSlug={post.slug.current}
+        currentTier={post.tier}
+        ctxT1={post.ctxT1}
+        ctxClusterPosts={post.ctxClusterPosts}
+        ctxT2Branches={post.ctxT2Branches}
+      />
 
     </article>
   )
