@@ -68,7 +68,7 @@ export const POST_BY_SLUG_QUERY = `
     topicCluster == ^.topicCluster &&
     defined(slug.current)
   ][0]{ title, slug, tier }
-},
+}
 `
 
 export const ALL_SLUGS_QUERY = `
