@@ -77,15 +77,12 @@ export default function PostContextTree({
   const tier = String(currentTier || '2')
   const isT3 = tier === '3'
 
-  // Derive from cluster posts
   const clusterT2 = ctxClusterPosts.find(p => String(p.tier) === '2')
   const clusterT3s = ctxClusterPosts.filter(p => String(p.tier) === '3')
 
-  // Left/right T2 branches
   const branchLeft  = ctxT2Branches[0]
   const branchRight = ctxT2Branches[1]
 
-  // Breadcrumb
   const breadcrumbs = [
     { title: 'Home', href: '/' },
     ...(ctxT1 ? [{ title: ctxT1.title, href: `/blog/${ctxT1.slug?.current}` }] : []),
@@ -98,7 +95,6 @@ export default function PostContextTree({
   return (
     <div className="ctx-wrap">
 
-      {/* Breadcrumb */}
       <nav className="ctx-breadcrumb" aria-label="Breadcrumb">
         {breadcrumbs.map((crumb, i) => (
           <span key={i} className="ctx-crumb">
@@ -128,26 +124,25 @@ export default function PostContextTree({
           <div className="ctx-branches">
 
             {/* LEFT branch */}
-            <div className="ctx-branch ctx-branch--side">
+            <div className={`ctx-branch ctx-branch--side${branchLeft ? ' ctx-branch--filled' : ''}`}>
               {branchLeft && (
                 <>
                   <BranchCard post={branchLeft} tier="2" />
-                  <div className="ctx-leaves">
-                    {branchLeft.firstChild && (
+                  {branchLeft.firstChild && (
+                    <div className="ctx-leaves ctx-leaves--filled">
                       <LeafCard post={branchLeft.firstChild} />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </>
               )}
             </div>
 
             {/* CENTER branch */}
-            <div className="ctx-branch ctx-branch--center">
+            <div className="ctx-branch ctx-branch--center ctx-branch--filled">
               {isT3 ? (
-                // T3: show parent T2 at top, then T3 siblings with current highlighted
                 <>
                   {clusterT2 && <BranchCard post={clusterT2} tier="2" />}
-                  <div className="ctx-leaves ctx-leaves--row">
+                  <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
                     {clusterT3s.length > 0
                       ? clusterT3s.map((sib, i) => (
                           <LeafCard
@@ -161,7 +156,6 @@ export default function PostContextTree({
                           isCurrent
                         />
                     }
-                    {/* Add current if not already in clusterT3s (e.g. not yet published siblings) */}
                     {clusterT3s.length > 0 &&
                      !clusterT3s.find(s => s.slug?.current === currentSlug) && (
                       <LeafCard
@@ -172,11 +166,10 @@ export default function PostContextTree({
                   </div>
                 </>
               ) : (
-                // T2: show current at top, then T3 children below
                 <>
                   <CurrentCard title={currentTitle} tier={currentTier} />
                   {clusterT3s.length > 0 && (
-                    <div className="ctx-leaves ctx-leaves--row">
+                    <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
                       {clusterT3s.map((child, i) => (
                         <LeafCard key={i} post={child} />
                       ))}
@@ -187,15 +180,15 @@ export default function PostContextTree({
             </div>
 
             {/* RIGHT branch */}
-            <div className="ctx-branch ctx-branch--side">
+            <div className={`ctx-branch ctx-branch--side${branchRight ? ' ctx-branch--filled' : ''}`}>
               {branchRight && (
                 <>
                   <BranchCard post={branchRight} tier="2" />
-                  <div className="ctx-leaves">
-                    {branchRight.firstChild && (
+                  {branchRight.firstChild && (
+                    <div className="ctx-leaves ctx-leaves--filled">
                       <LeafCard post={branchRight.firstChild} />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </>
               )}
             </div>
