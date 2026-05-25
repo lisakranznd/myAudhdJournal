@@ -83,119 +83,98 @@ export default function PostContextTree({
   const branchLeft  = ctxT2Branches[0]
   const branchRight = ctxT2Branches[1]
 
-  const breadcrumbs = [
-    { title: 'Home', href: '/' },
-    ...(ctxT1 ? [{ title: ctxT1.title, href: `/blog/${ctxT1.slug?.current}` }] : []),
-    ...(isT3 && clusterT2 ? [{ title: clusterT2.title, href: `/blog/${clusterT2.slug?.current}` }] : []),
-    { title: currentTitle, href: null },
-  ]
-
   const showDiagram = ctxT1 || branchLeft || branchRight
+  if (!showDiagram) return null
 
   return (
     <div className="ctx-wrap">
+      <div className="ctx-diagram">
 
-      <nav className="ctx-breadcrumb" aria-label="Breadcrumb">
-        {breadcrumbs.map((crumb, i) => (
-          <span key={i} className="ctx-crumb">
-            {i > 0 && <span className="ctx-sep">›</span>}
-            {crumb.href
-              ? <Link href={crumb.href} className="ctx-crumb-link">{crumb.title}</Link>
-              : <span className="ctx-crumb-current">{crumb.title}</span>
-            }
-          </span>
-        ))}
-      </nav>
+        {/* Row 1 — T1 header */}
+        {ctxT1 && (
+          <div className="ctx-t1-row">
+            <Link href={`/blog/${ctxT1.slug?.current}`} className="ctx-t1-card">
+              <TierBadge tier="1" />
+              <span className="ctx-card-title">{ctxT1.title}</span>
+            </Link>
+          </div>
+        )}
 
-      {showDiagram && (
-        <div className="ctx-diagram">
+        {/* Rows 2+3 — 3 branch columns */}
+        <div className="ctx-branches">
 
-          {/* Row 1 — T1 header */}
-          {ctxT1 && (
-            <div className="ctx-t1-row">
-              <Link href={`/blog/${ctxT1.slug?.current}`} className="ctx-t1-card">
-                <TierBadge tier="1" />
-                <span className="ctx-card-title">{ctxT1.title}</span>
-              </Link>
-            </div>
-          )}
+          {/* LEFT branch */}
+          <div className={`ctx-branch ctx-branch--side${branchLeft ? ' ctx-branch--filled' : ''}`}>
+            {branchLeft && (
+              <>
+                <BranchCard post={branchLeft} tier="2" />
+                {branchLeft.firstChild && (
+                  <div className="ctx-leaves ctx-leaves--filled">
+                    <LeafCard post={branchLeft.firstChild} />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
 
-          {/* Rows 2+3 — 3 branch columns */}
-          <div className="ctx-branches">
-
-            {/* LEFT branch */}
-            <div className={`ctx-branch ctx-branch--side${branchLeft ? ' ctx-branch--filled' : ''}`}>
-              {branchLeft && (
-                <>
-                  <BranchCard post={branchLeft} tier="2" />
-                  {branchLeft.firstChild && (
-                    <div className="ctx-leaves ctx-leaves--filled">
-                      <LeafCard post={branchLeft.firstChild} />
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            {/* CENTER branch */}
-            <div className="ctx-branch ctx-branch--center ctx-branch--filled">
-              {isT3 ? (
-                <>
-                  {clusterT2 && <BranchCard post={clusterT2} tier="2" />}
-                  <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
-                    {clusterT3s.length > 0
-                      ? clusterT3s.map((sib, i) => (
-                          <LeafCard
-                            key={i}
-                            post={sib}
-                            isCurrent={sib.slug?.current === currentSlug}
-                          />
-                        ))
-                      : <LeafCard
-                          post={{ title: currentTitle, slug: { current: currentSlug } }}
-                          isCurrent
+          {/* CENTER branch */}
+          <div className="ctx-branch ctx-branch--center ctx-branch--filled">
+            {isT3 ? (
+              <>
+                {clusterT2 && <BranchCard post={clusterT2} tier="2" />}
+                <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
+                  {clusterT3s.length > 0
+                    ? clusterT3s.map((sib, i) => (
+                        <LeafCard
+                          key={i}
+                          post={sib}
+                          isCurrent={sib.slug?.current === currentSlug}
                         />
-                    }
-                    {clusterT3s.length > 0 &&
-                     !clusterT3s.find(s => s.slug?.current === currentSlug) && (
-                      <LeafCard
+                      ))
+                    : <LeafCard
                         post={{ title: currentTitle, slug: { current: currentSlug } }}
                         isCurrent
                       />
-                    )}
+                  }
+                  {clusterT3s.length > 0 &&
+                   !clusterT3s.find(s => s.slug?.current === currentSlug) && (
+                    <LeafCard
+                      post={{ title: currentTitle, slug: { current: currentSlug } }}
+                      isCurrent
+                    />
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <CurrentCard title={currentTitle} tier={currentTier} />
+                {clusterT3s.length > 0 && (
+                  <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
+                    {clusterT3s.map((child, i) => (
+                      <LeafCard key={i} post={child} />
+                    ))}
                   </div>
-                </>
-              ) : (
-                <>
-                  <CurrentCard title={currentTitle} tier={currentTier} />
-                  {clusterT3s.length > 0 && (
-                    <div className="ctx-leaves ctx-leaves--row ctx-leaves--filled">
-                      {clusterT3s.map((child, i) => (
-                        <LeafCard key={i} post={child} />
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            {/* RIGHT branch */}
-            <div className={`ctx-branch ctx-branch--side${branchRight ? ' ctx-branch--filled' : ''}`}>
-              {branchRight && (
-                <>
-                  <BranchCard post={branchRight} tier="2" />
-                  {branchRight.firstChild && (
-                    <div className="ctx-leaves ctx-leaves--filled">
-                      <LeafCard post={branchRight.firstChild} />
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
+                )}
+              </>
+            )}
           </div>
+
+          {/* RIGHT branch */}
+          <div className={`ctx-branch ctx-branch--side${branchRight ? ' ctx-branch--filled' : ''}`}>
+            {branchRight && (
+              <>
+                <BranchCard post={branchRight} tier="2" />
+                {branchRight.firstChild && (
+                  <div className="ctx-leaves ctx-leaves--filled">
+                    <LeafCard post={branchRight.firstChild} />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
         </div>
-      )}
+      </div>
     </div>
   )
 }
