@@ -647,7 +647,7 @@ ul, ol { list-style: none !important; padding: 0; margin: 0; }
    ============================================================ */
 
 .fshc-wrap { border-radius:var(--r-lg);box-shadow:var(--sh-md);margin-bottom:2rem;margin-top:0rem; }
-.post-section > * + .fshc-wrap { margin-top: 3rem; }
+.post-section > * + .fshc-wrap { margin-top: 13rem; }
 .fshc-head { padding:1.5rem 1.75rem;border-radius:var(--r-lg) var(--r-lg) 0 0;border:0.0625rem solid;border-bottom:none;display:flex;align-items:flex-start;gap:1.5rem; }
 .fshc-head-left { flex:1;min-width:0; }
 .fshc-right { flex-shrink:0;width:7rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.5rem;border-left:0.0625rem solid;padding-left:1.25rem;align-self:stretch;justify-content:center; }
