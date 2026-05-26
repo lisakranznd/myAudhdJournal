@@ -1698,6 +1698,3 @@ table.dtable td:last-child { min-width:7rem;white-space:normal; }
   opacity: 1;
 }
 
-/* Section spacing between components */
-.post-section > * + .fshc-wrap { margin-top: 3rem; }
-.fshc-wrap { margin-bottom: 2.5rem; }
